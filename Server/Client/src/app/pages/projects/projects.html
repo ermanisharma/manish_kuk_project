@@ -1,0 +1,53 @@
+<div class="body-wrapper projects-wide">
+	<div class="projects-wrapper">
+		<div class="glass-card experience-card">
+			<h2>Experience Timeline</h2>
+			<div class="filter-chips" *ngIf="years.length > 0">
+				<button type="button" class="chip" [class.active]="!selectedYear"
+					(click)="selectYear(null)">All</button>
+				<button type="button" class="chip" *ngFor="let y of years" [class.active]="selectedYear === y"
+					(click)="selectYear(y)">{{ y }}</button>
+			</div>
+			<div class="card-content-scroll">
+				<div class="timeline-cards-grid" role="list">
+					<div class="timeline-item-card" *ngFor="let exp of experiences" role="listitem"
+						[@fadeIn]="exp.company" [class.hidden-card]="filteredRoles(exp).length === 0">
+						<strong class="company">{{ exp.company }}</strong>
+						<ul class="roles" [attr.id]="'roles-' + exp.company">
+							<li *ngFor="let r of visibleRoles(exp)">
+								<span class="role-text">{{ r }}</span>
+								<span class="badges" *ngIf="getBadges(r).length">
+									<span class="role-badge" *ngFor="let b of getBadges(r)" [attr.data-badge]="b">{{ b
+										}}</span>
+								</span>
+							</li>
+						</ul>
+						<button *ngIf="showToggle(exp)" type="button" class="toggle-btn"
+							(click)="toggleCompany(exp.company)" [attr.aria-expanded]="isExpanded(exp.company)"
+							[attr.aria-controls]="'roles-' + exp.company">
+							{{ isExpanded(exp.company) ? 'Show Less' : 'Show All (' + filteredRoles(exp).length + ')' }}
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="glass-card project-highlights-card">
+			<h2>Project Highlights</h2>
+			<div class="filter-chips" *ngIf="projectYears.length > 0">
+				<button type="button" class="chip" [class.active]="!selectedProjectYear"
+					(click)="selectProjectYear(null)">All</button>
+				<button type="button" class="chip" *ngFor="let y of projectYears"
+					[class.active]="selectedProjectYear === y" (click)="selectProjectYear(y)">{{ y }}</button>
+			</div>
+			<div class="card-content-scroll">
+				<div class="project-cards-grid" role="list">
+					<app-project-card *ngFor="let p of filteredHighlightProjects" [project]="p"
+						role="listitem"></app-project-card>
+				</div>
+				<p class="footer-note">For deeper case studies or full project list, see the resume PDF or reach out
+					directly.</p>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Portfolio 2.0 Project Report</title>
+	<style>
+		:root {
+			--accent:#0d6efd;
+			--accent-alt:#6610f2;
+			--bg:#ffffff;
+			--text:#222;
+			--muted:#555;
+			--border:#e0e6ef;
+			--page-width:1050px;
+			--heading-font:'Segoe UI','Roboto','Helvetica Neue',Arial,sans-serif;
+			--body-font:'Segoe UI','Roboto','Helvetica Neue',Arial,sans-serif;
+		}
+		* { box-sizing:border-box; }
+		body { margin:0; font-family:var(--body-font); color:var(--text); background:var(--bg); line-height:1.5; }
+		header.report-title { padding:80px 60px 100px; text-align:center; background:linear-gradient(135deg,#f8faff,#eef3fb 40%,#e2ecf9); border-bottom:4px solid var(--accent); }
+		header.report-title h1 { margin:0 0 10px; font-size:3rem; letter-spacing:.5px; }
+		header.report-title h2 { margin:0 0 30px; font-weight:400; color:var(--muted); }
+		header.report-title .meta { font-size:1rem; color:var(--muted); }
+		main { max-width:var(--page-width); margin:0 auto; padding:40px 60px 120px; }
+		nav#toc { background:#f9fbfd; border:1px solid var(--border); border-radius:10px; padding:30px 40px; margin-bottom:60px; box-shadow:0 4px 12px rgba(0,0,0,.04); }
+		nav#toc h2 { margin-top:0; font-size:1.8rem; }
+		nav#toc ol { columns:2; column-gap:40px; margin:0; padding-left:20px; }
+		nav#toc a { text-decoration:none; color:var(--accent); }
+		nav#toc a:hover { text-decoration:underline; }
+		section { margin-bottom:100px; position:relative; }
+		section:last-of-type { margin-bottom:40px; }
+		h1.section-title { font-size:2.4rem; margin:0 0 25px; padding-bottom:10px; border-bottom:3px solid var(--accent); }
+		h2 { font-size:1.6rem; margin:40px 0 15px; color:#111; }
+		h3 { font-size:1.25rem; margin:25px 0 10px; color:#222; }
+		p { margin:0 0 18px; }
+		ul, ol { margin:0 0 25px 32px; }
+		li { margin:6px 0; }
+		code { background:#f1f4f9; padding:2px 6px; border-radius:4px; font-size:.9rem; }
+		pre { background:#0f172a; color:#f8faff; padding:18px 22px; border-radius:10px; overflow:auto; font-size:.9rem; line-height:1.4; }
+		.tagline { font-style:italic; color:var(--muted); }
+		.value-points li { list-style:disc; }
+		.two-col { display:block; }
+		.card { background:#ffffff; border:1px solid var(--border); padding:20px 22px; border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,.05); margin-bottom:22px; }
+		.placeholder { border:2px dashed var(--border); padding:25px; border-radius:12px; background:#fafcff; font-size:.95rem; color:var(--muted); }
+		.page-break { page-break-after:always; height:0; visibility:hidden; }
+		footer { text-align:center; padding:60px 20px 80px; font-size:.85rem; color:var(--muted); }
+		.mini-table { width:100%; border-collapse:collapse; margin:15px 0 30px; }
+		.mini-table th, .mini-table td { border:1px solid var(--border); padding:8px 10px; font-size:.85rem; text-align:left; }
+		.note { background:#fff6d8; border-left:5px solid #ffc107; padding:14px 18px; border-radius:6px; margin:25px 0; }
+		.risk-table td:first-child { font-weight:600; }
+		.toc-level { font-size:.85rem; color:var(--muted); }
+		a.section-anchor { position:relative; top:-90px; visibility:hidden; }
+		.section-meta { font-size:.8rem; letter-spacing:.5px; font-weight:600; color:var(--accent-alt); text-transform:uppercase; margin-bottom:8px; }
+		.erd-dfd-grid { display:grid; gap:28px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); margin-top:20px; }
+		.print-hint { font-size:.75rem; text-align:right; color:var(--muted); margin-top:-10px; }
+		/* Print Refinements */
+		@media print {
+			:root { --text:#000; --muted:#333; --accent:#000; }
+			body { background:#fff !important; }
+			header.report-title { background:#fff !important; border:none; padding:30px 20px 10px; box-shadow:none; }
+			nav#toc { page-break-after:always; box-shadow:none; background:#fff; border:0; }
+			.page-break { display:block; }
+			.card, .placeholder { box-shadow:none; border:1px solid #ccc; }
+			/* Remove interactive styling */
+			a { color:#000 !important; text-decoration:none; }
+			a[href]::after { content:""; }
+			/* Hide non-essential visual effects */
+			.script-only, .print-hint { display:none !important; }
+			/* Ensure SVG diagrams scale */
+			svg { max-width:100% !important; height:auto !important; }
+			/* Compact spacing for tables */
+			.mini-table th, .mini-table td { padding:6px 6px; }
+			/* Optional header/footer placeholders */
+			.print-global-header, .print-global-footer { display:block; position:fixed; left:0; right:0; font-size:11px; color:#444; }
+			.print-global-header { top:0; text-align:center; border-bottom:1px solid #ccc; padding:4px 0; }
+			.print-global-footer { bottom:0; text-align:center; border-top:1px solid #ccc; padding:4px 0; }
+			main { padding-top:50px; padding-bottom:50px; }
+			/* Page size & margins */
+			@page { size:A4; margin:20mm 15mm 20mm; }
+		}
+	</style>
+	<script>
+		// Optional: TOC highlighting on scroll
+		document.addEventListener('DOMContentLoaded',()=>{
+			const headings=[...document.querySelectorAll('h1.section-title')];
+			const tocLinks=[...document.querySelectorAll('#toc a')];
+			const map=new Map(headings.map(h=>[h.id, h]));
+			function onScroll(){
+				let currentId=null;
+				for(const h of headings){
+					const rect=h.getBoundingClientRect();
+					if(rect.top<140) currentId=h.id; else break;
+				}
+				tocLinks.forEach(a=>{ a.classList.toggle('active', a.getAttribute('href')==='#'+currentId); });
+			}
+			window.addEventListener('scroll', onScroll, {passive:true});
+		});
+	</script>
+</head>
+<body>
+	<div class="print-global-header" style="display:none">Portfolio 2.0 Project Report</div>
+	<div class="print-global-footer" style="display:none">Confidential – Generated on 18 Nov 2025</div>
+	<header class="report-title">
+		<h1>Portfolio 2.0 Project Report</h1>
+		<h2 class="tagline">Full‑Stack Personal Portfolio & Content Interaction System</h2>
+		<div class="meta">Version 1.0 • Date: 18 Nov 2025 • Prepared By: <strong>(Add Your Name)</strong></div>
+	</header>
+
+	<main>
+		<nav id="toc">
+			<h2>Table of Contents</h2>
+			<ol>
+				<li><a href="#section-1">1. Executive Summary & Module Abstracts</a></li>
+				<li><a href="#section-2">2. Theoretical Background</a></li>
+				<li><a href="#section-3">3. Definition of Problem</a></li>
+				<li><a href="#section-4">4. System Analysis & Design vs Requirements</a></li>
+				<li><a href="#section-5">5. System Planning (PERT)</a></li>
+				<li><a href="#section-6">6. Process Logic per Module</a></li>
+				<li><a href="#section-7">7. Objectives, Scope, Methodology, Hardware & Software</a></li>
+				<li><a href="#section-8">8. System Maintenance & Evaluation</a></li>
+				<li><a href="#section-9">9. Cost & Benefits Analysis</a></li>
+				<li><a href="#section-10">10. Project Lifecycle & Artifacts</a></li>
+				<li><a href="#section-11">11. User / Operational Manual</a></li>
+				<li><a href="#appendices">Appendices</a></li>
+			</ol>
+			<div class="print-hint">Print Hint: Use system print dialog for PDF export.</div>
+		</nav>
+
+		<!-- 1. Executive Summary -->
+		<section id="section-1">
+			<span class="section-anchor" id="section-1-anchor" aria-hidden="true"></span>
+			<div class="section-meta">SECTION 1</div>
+			<h1 class="section-title" id="section-1">Executive Summary & Module Abstracts</h1>
+			<h2>1.1 Overview</h2>
+			<p>Portfolio 2.0 unifies professional presentation (projects, resume, blog) with interactive visitor engagement (guestbook, contact, newsletter) and intelligent weighted fuzzy search. The system employs a modular Angular 20 front-end and a specification-defined .NET Core backend emphasizing scalability, maintainability, and performance.</p>
+			<h2>1.2 Architectural Paradigm</h2>
+			<div class="architecture-vertical">
+				<div class="card">
+					<h3>Front-End</h3>
+					<p>The client uses Angular 20 with modern standalone components. This reduces boilerplate and makes each feature easier to reason about. Routing supports server‑side rendering later if needed. Core logic sits in simple services so components stay lean.</p>
+					<p>Key services: authentication, global search, content indexing, SEO/meta management, animation helpers, and a tiny custom store for shared state (user, auth tokens, search status).</p>
+				</div>
+				<div class="card">
+					<h3>Back-End (Specification)</h3>
+					<p>The defined .NET Core API will provide REST endpoints for users, posts, tags, guestbook entries, contact messages, newsletter subscriptions, uploads, and analytics. All protected routes use JWT. Real‑time events (guestbook approvals, new entries) are planned via SignalR.</p>
+				</div>
+				<div class="card">
+					<h3>Search Layer</h3>
+					<p>A fuzzy search powered by Fuse.js gives typo tolerance (e.g. “angualr” → “Angular”). Each content field has a weight so titles matter more than body text. Results show a short context snippet to help users decide faster.</p>
+					<p>The search index lives in LocalStorage for speed. An automatic check refreshes it if it is older than seven days or when you manually trigger a reindex.</p>
+				</div>
+				<div class="card">
+					<h3>Deployment</h3>
+					<p>The front‑end can deploy on a static host (such as Vercel). The back‑end runs on a cloud App Service or small VM. Environment files hold configuration secrets. Domain and SSL costs are tracked in the cost section.</p>
+				</div>
+			</div>
+			<h2>1.3 Module Abstracts</h2>
+			<ul class="value-points">
+				<li><strong>Authentication:</strong> Token lifecycle, guards, interceptor, future OAuth (GitHub/Google).</li>
+				<li><strong>Global Search:</strong> Weighted fuzzy, context snippets, multi-type content indexing.</li>
+				<li><strong>Content & Blog:</strong> Post CRUD (spec), featured, tagging, SEO metadata fields.</li>
+				<li><strong>Guestbook:</strong> Moderated entries, pending/approved states, stats, planned real-time broadcast.</li>
+				<li><strong>Contact & Email:</strong> Inquiries, newsletter subscription, templated send, unsubscribe.</li>
+				<li><strong>SEO & Meta:</strong> Dynamic head tag management, Open Graph, future structured data.</li>
+				<li><strong>Animation/UI:</strong> Reusable motion patterns for smooth transitions.</li>
+				<li><strong>Calendar (Emerging):</strong> Placeholder for event/timeline capabilities.</li>
+				<li><strong>PDF Parsing:</strong> Resume/document text extraction & optional indexing.</li>
+				<li><strong>Store & State:</strong> Minimal reactive state (auth, user, index status) via custom store.</li>
+				<li><strong>Validation Layer:</strong> Zod runtime schemas plus backend FluentValidation.</li>
+			</ul>
+			<h2>1.4 Value Proposition</h2>
+			<ul>
+				<li>Rapid discovery of content through intelligent search.</li>
+				<li>Enhanced credibility via social proof (guestbook).</li>
+				<li>Unified brand presence: resume, projects, and blog.</li>
+				<li>Extensible modular architecture for future domains.</li>
+			</ul>
+			<h2>1.5 Constraints & Assumptions</h2>
+			<ul>
+				<li>OAuth flows not yet fully implemented.</li>
+				<li>Real-time client integration pending.</li>
+				<li>Search index size presently modest (&lt;50KB typical).</li>
+				<li>Testing coverage targeted to grow beyond core services.</li>
+			</ul>
+			<h2>1.6 Risks & Mitigations</h2>
+			<table class="mini-table risk-table">
+				<thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+				<tbody>
+					<tr><td>Stale Search Index</td><td>Automatic age check + manual reindex trigger.</td></tr>
+					<tr><td>Performance Degradation</td><td>Future IndexedDB / alternative engines (Lunr/MiniSearch).</td></tr>
+					<tr><td>Security Misconfiguration</td><td>Strict env management, role validation, CORS hardening.</td></tr>
+					<tr><td>SEO Under-Optimization</td><td>Roadmap for structured data & advanced meta.</td></tr>
+				</tbody>
+			</table>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 2. Theoretical Background -->
+		<section id="section-2">
+			<div class="section-meta">SECTION 2</div>
+			<h1 class="section-title" id="section-2">Theoretical Background</h1>
+			<h2>2.1 Layered & Modular Architecture</h2>
+			<p>Separation of concerns: presentation (Angular), application logic (services), data access (future Prisma / EF Core), infrastructure (hosting, storage). Encourages testability and independent evolution.</p>
+			<h2>2.2 Fuzzy Search Theory</h2>
+			<p>Approximate matching employing Fuse.js (Bitap-inspired) balancing recall vs precision via threshold tuning (0.4 default). Weighted field scoring improves relevance and user satisfaction.</p>
+			<h2>2.3 Reactive State Management</h2>
+			<p>Observable-based updates minimize unnecessary change detection cycles. Central store ensures predictable state transitions and lower cognitive load.</p>
+			<h2>2.4 Security Foundations</h2>
+			<p>JWT stateless authentication reduces server memory footprint. Guards enforce route access; interceptors ensure consistent credential propagation. Future enhancements: refresh token rotation strategy and OAuth provider integration.</p>
+			<h2>2.5 Validation & Reliability</h2>
+			<p>Zod schemas provide runtime contract enforcement; backend FluentValidation ensures cross-layer data integrity. Combined approach mitigates injection and malformed payload risks.</p>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 3. Definition of Problem -->
+		<section id="section-3">
+			<div class="section-meta">SECTION 3</div>
+			<h1 class="section-title" id="section-3">Definition of Problem</h1>
+			<p>Conventional static portfolios lack integrated dynamic search, interactive feedback, extensible content management, and scalable architecture for future analytics. Portfolio 2.0 addresses these gaps by delivering a modular full-stack solution with high user navigability, engagement pathways, and growth capacity.</p>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 4. System Analysis -->
+		<section id="section-4">
+			<div class="section-meta">SECTION 4</div>
+			<h1 class="section-title" id="section-4">System Analysis & Design vs User Requirements</h1>
+			<h2>Requirement Mapping</h2>
+			<table class="mini-table">
+				<thead><tr><th>User Requirement</th><th>Implementation</th><th>Status</th></tr></thead>
+				<tbody>
+					<tr><td>Discover Projects</td><td>Global weighted fuzzy search</td><td>✔</td></tr>
+					<tr><td>Public Feedback</td><td>Guestbook module + moderation</td><td>✔</td></tr>
+					<tr><td>Read Articles</td><td>Blog routing + tagging + meta</td><td>✔</td></tr>
+					<tr><td>Secure Admin</td><td>JWT + guard + interceptor</td><td>✔</td></tr>
+					<tr><td>Contact Owner</td><td>Contact form + email service</td><td>✔</td></tr>
+					<tr><td>Subscribe</td><td>Newsletter endpoints</td><td>✔</td></tr>
+					<tr><td>Real-Time Events</td><td>SignalR spec prepared</td><td>△</td></tr>
+				</tbody>
+			</table>
+			<h2>Design Decisions</h2>
+			<ul>
+				<li>Standalone components reduce module overhead.</li>
+				<li>Weighted search improves ranking quality.</li>
+				<li>Light custom store over heavy state libraries for simplicity.</li>
+				<li>Specification-first backend ensures contract clarity pre-implementation.</li>
+			</ul>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 5. System Planning (PERT) -->
+		<section id="section-5">
+			<div class="section-meta">SECTION 5</div>
+			<h1 class="section-title" id="section-5">System Planning (PERT)</h1>
+			<h2>Pert Activity Overview</h2>
+			<table class="mini-table">
+				<thead><tr><th>Activity</th><th>Depends On</th><th>Est. Duration</th></tr></thead>
+				<tbody>
+					<tr><td>A Requirements</td><td>None</td><td>3d</td></tr>
+					<tr><td>B Skeleton</td><td>A</td><td>4d</td></tr>
+					<tr><td>C Core Services</td><td>B</td><td>5d</td></tr>
+					<tr><td>D Blog Module</td><td>B</td><td>4d</td></tr>
+					<tr><td>E Guestbook Module</td><td>C</td><td>3d</td></tr>
+					<tr><td>F Contact & Email</td><td>C</td><td>3d</td></tr>
+					<tr><td>G SEO Layer</td><td>B</td><td>2d</td></tr>
+					<tr><td>H Testing Harness</td><td>C</td><td>2d</td></tr>
+					<tr><td>I PDF Integration</td><td>D,G</td><td>3d</td></tr>
+					<tr><td>J Real-Time Prep</td><td>E,F</td><td>4d</td></tr>
+					<tr><td>K Deployment & Opt</td><td>All prior</td><td>3d</td></tr>
+				</tbody>
+			</table>
+			<p><strong>Critical Path:</strong> A → B → C → E → J → K &nbsp; | &nbsp; <strong>Slack:</strong> G and I have float (can shift without delaying delivery).</p>
+			<figure class="card" style="overflow:visible">
+				<svg width="100%" height="auto" viewBox="0 0 1000 340" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Roboto, Arial" font-size="12">
+					<style>
+						.act { fill:#0d6efd; stroke:#0d6efd; stroke-width:1.5; }
+						.act-critical { fill:#dc3545; stroke:#dc3545; stroke-width:1.5; }
+						.link { stroke:#444; stroke-width:1.2; marker-end:url(#pertArrow); }
+						.text { fill:#fff; font-weight:600; }
+						.dur { fill:#fff; font-size:11px; font-weight:500; }
+						.legend-box { fill:#ffffff; stroke:#ccc; }
+					</style>
+					<defs>
+						<marker id="pertArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+							<path d="M0 0 L10 5 L0 10 z" fill="#444" />
+						</marker>
+					</defs>
+					<!-- Critical Path Activities -->
+					<rect class="act-critical" x="40" y="40" width="90" height="60" rx="8" />
+					<text class="text" x="65" y="65">A</text>
+					<text class="dur" x="60" y="82">3d</text>
+
+					<rect class="act-critical" x="170" y="40" width="90" height="60" rx="8" />
+					<text class="text" x="195" y="65">B</text>
+					<text class="dur" x="190" y="82">4d</text>
+					<line class="link" x1="130" y1="70" x2="170" y2="70" />
+
+					<rect class="act-critical" x="300" y="40" width="110" height="60" rx="8" />
+					<text class="text" x="345" y="65">C</text>
+					<text class="dur" x="338" y="82">5d</text>
+					<line class="link" x1="260" y1="70" x2="300" y2="70" />
+
+					<rect class="act-critical" x="460" y="40" width="110" height="60" rx="8" />
+					<text class="text" x="505" y="65">E</text>
+					<text class="dur" x="498" y="82">3d</text>
+					<line class="link" x1="410" y1="70" x2="460" y2="70" />
+
+					<rect class="act-critical" x="620" y="40" width="110" height="60" rx="8" />
+					<text class="text" x="665" y="65">J</text>
+					<text class="dur" x="658" y="82">4d</text>
+					<line class="link" x1="570" y1="70" x2="620" y2="70" />
+
+					<rect class="act-critical" x="780" y="40" width="120" height="60" rx="8" />
+					<text class="text" x="825" y="65">K</text>
+					<text class="dur" x="818" y="82">3d</text>
+					<line class="link" x1="730" y1="70" x2="780" y2="70" />
+
+					<!-- Parallel / Slack Activities -->
+					<rect class="act" x="300" y="140" width="110" height="60" rx="8" />
+					<text class="text" x="345" y="165">D</text>
+					<text class="dur" x="338" y="182">4d</text>
+					<line class="link" x1="350" y1="100" x2="350" y2="140" />
+
+					<rect class="act" x="460" y="140" width="110" height="60" rx="8" />
+					<text class="text" x="505" y="165">F</text>
+					<text class="dur" x="498" y="182">3d</text>
+					<line class="link" x1="410" y1="170" x2="460" y2="170" />
+
+					<rect class="act" x="620" y="140" width="110" height="60" rx="8" />
+					<text class="text" x="665" y="165">G</text>
+					<text class="dur" x="658" y="182">2d</text>
+					<line class="link" x1="570" y1="170" x2="620" y2="170" />
+
+					<rect class="act" x="300" y="240" width="110" height="60" rx="8" />
+					<text class="text" x="345" y="265">H</text>
+					<text class="dur" x="338" y="282">2d</text>
+					<line class="link" x1="350" y1="200" x2="350" y2="240" />
+
+					<rect class="act" x="460" y="240" width="110" height="60" rx="8" />
+					<text class="text" x="505" y="265">I</text>
+					<text class="dur" x="500" y="282">3d</text>
+					<line class="link" x1="410" y1="270" x2="460" y2="270" />
+
+					<!-- Legend -->
+					<rect class="legend-box" x="780" y="140" width="180" height="120" rx="8" />
+					<rect class="act-critical" x="790" y="155" width="20" height="14" rx="3" />
+					<text x="815" y="166" fill="#222" font-size="12">Critical Path Activity</text>
+					<rect class="act" x="790" y="180" width="20" height="14" rx="3" />
+					<text x="815" y="191" fill="#222" font-size="12">Parallel / Slack Activity</text>
+					<text x="790" y="214" fill="#222" font-size="12">Arrows show dependency order</text>
+					<text x="790" y="234" fill="#222" font-size="12">Durations inside each box</text>
+				</svg>
+				<figcaption style="margin-top:12px;font-size:.85rem;color:#555">Graphical PERT: Red boxes are critical path tasks. Blue boxes run in parallel and can shift without delaying the project.</figcaption>
+			</figure>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 6. Process Logic -->
+		<section id="section-6">
+			<div class="section-meta">SECTION 6</div>
+			<h1 class="section-title" id="section-6">Process Logic per Module</h1>
+			<div class="process-flows">
+				<div class="card"><h3>Authentication Flow</h3><p>User logs in; tokens are saved securely (e.g. memory / storage as configured). Each HTTP request passes the JWT via an interceptor. Guards check roles before entering protected routes. Refresh endpoints renew tokens without forcing another login.</p></div>
+				<div class="card"><h3>Search Flow</h3><p>On startup the app loads the saved index. If the index is too old it rebuilds by scanning page and section content. When the user types a query Fuse.js scores items, then snippets are extracted around the match and shown.</p></div>
+				<div class="card"><h3>Blog Flow</h3><p>The blog route fetches paginated posts. Featured posts appear at the top. Tag filters narrow the list. Admin CRUD (create, edit, delete) hooks into secured endpoints once implemented.</p></div>
+				<div class="card"><h3>Guestbook Flow</h3><p>Visitor submits a message; it enters a pending state. Admin reviews and approves or rejects. Approved entries display publicly. Planned SignalR pushes updates instantly to connected clients.</p></div>
+				<div class="card"><h3>Contact Flow</h3><p>Form values pass through Zod validation. Valid submissions call the email endpoint, store the message, and mark it for follow‑up. Admin can toggle “replied” state.</p></div>
+				<div class="card"><h3>SEO Flow</h3><p>On each route change the SEO service updates the page title, meta description, and social preview tags. Future enhancement will add structured data (JSON‑LD) for richer search engine snippets.</p></div>
+				<div class="card"><h3>PDF Flow</h3><p>User opens the resume viewer. PDF content can be parsed so its text becomes searchable. Pages render with lazy loading for performance.</p></div>
+				<div class="card"><h3>Store Flow</h3><p>The custom store exposes slices of state (user profile, auth status, search readiness). Components subscribe; only changed pieces trigger updates, keeping rendering fast.</p></div>
+			</div>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 7. Objectives & Scope -->
+		<section id="section-7">
+			<div class="section-meta">SECTION 7</div>
+			<h1 class="section-title" id="section-7">Objectives, Scope, Methodology, Hardware & Software</h1>
+			<h2>Objectives</h2>
+			<ul>
+				<li>Deliver high-performance, user-friendly interactive portfolio.</li>
+				<li>Increase visitor engagement and retention.</li>
+				<li>Maintain extensible modular codebase enabling rapid feature addition.</li>
+			</ul>
+			<h2>Scope (Phased)</h2>
+			<ol>
+				<li>Phase 1: Core content, search, guestbook, contact.</li>
+				<li>Phase 2: Real-time, analytics, extended PDF features.</li>
+				<li>Phase 3: Personalization, recommendation, offline indexing.</li>
+			</ol>
+			<h2>Methodology</h2>
+			<p>Iterative incremental delivery; specification-first backend contracts; test-first for critical logic (search weighting, auth handling).</p>
+			<h2>Hardware & Software</h2>
+			<ul>
+				<li>Workstation: ≥8GB RAM, Node.js 20+, .NET SDK, Git tooling.</li>
+				<li>Frameworks/Libraries: Angular, Fuse.js, Jasmine/Karma, Zod, SignalR (planned), Prisma (future), MailKit, FluentValidation.</li>
+				<li>Hosting: Static front-end platform + cloud App Service/VM for .NET API.</li>
+			</ul>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 8. Maintenance & Evaluation -->
+		<section id="section-8">
+			<div class="section-meta">SECTION 8</div>
+			<h1 class="section-title" id="section-8">System Maintenance & Evaluation</h1>
+			<h2>Maintenance Strategy</h2>
+			<ul>
+				<li>Versioned search index with automatic mismatch reset.</li>
+				<li>Quarterly dependency audits (npm & NuGet).</li>
+				<li>Planned structured logging & monitoring integration.</li>
+				<li>Security reviews: token rotation, CORS origin validation.</li>
+			</ul>
+			<h2>Evaluation Metrics</h2>
+			<ul>
+				<li>Search latency (&lt;150ms goal).</li>
+				<li>Guestbook conversion rate.</li>
+				<li>Blog engagement (average time on article).</li>
+				<li>Error rate per release cycle.</li>
+			</ul>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 9. Cost & Benefits -->
+		<section id="section-9">
+			<div class="section-meta">SECTION 9</div>
+			<h1 class="section-title" id="section-9">Cost & Benefits Analysis</h1>
+			<h2>Estimated Annual Costs</h2>
+			<table class="mini-table">
+				<thead><tr><th>Item</th><th>Range (USD)</th><th>Notes</th></tr></thead>
+				<tbody>
+					<tr><td>Domain Registration</td><td>$15–$25</td><td>.com or .dev TLD pricing</td></tr>
+					<tr><td>Front-end Hosting</td><td>$0–$20</td><td>Free tier to low paid tier</td></tr>
+					<tr><td>Backend Hosting</td><td>$120–$300</td><td>Small VM/App Service</td></tr>
+					<tr><td>Email / SMTP Provider</td><td>$0–$50</td><td>Volume dependent</td></tr>
+					<tr><td>SSL Certificate</td><td>$0</td><td>Let's Encrypt automated</td></tr>
+				</tbody>
+			</table>
+			<h2>Benefits</h2>
+			<ul>
+				<li>Enhanced professional branding and visibility.</li>
+				<li>Improved user engagement & retention metrics.</li>
+				<li>Reduced maintenance overhead vs multiple static sites.</li>
+				<li>Search-driven efficiency for visitors and owner.</li>
+			</ul>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 10. Lifecycle & Artifacts -->
+		<section id="section-10">
+			<div class="section-meta">SECTION 10</div>
+			<h1 class="section-title" id="section-10">Project Lifecycle & Artifacts</h1>
+			<h2>Lifecycle Phases</h2>
+			<ol>
+				<li>Inception</li>
+				<li>Elaboration</li>
+				<li>Construction</li>
+				<li>Stabilization</li>
+				<li>Deployment</li>
+				<li>Evolution</li>
+			</ol>
+			<h2>Entity Relationship Diagram (ERD)</h2>
+			<figure class="card" style="overflow:visible">
+				<svg width="100%" height="auto" viewBox="0 0 1000 500" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Roboto, Arial" font-size="12">
+					<style>
+						.ent { fill:#ffffff; stroke:#2d6cdf; stroke-width:1.4; }
+						.title { fill:#0d6efd; font-weight:600; }
+						.attr { fill:#222; }
+						.pk { fill:#6610f2; font-weight:600; }
+						.connector { stroke:#444; stroke-width:1.2; marker-end:url(#arrow); }
+						.note { fill:#fff6d8; stroke:#e8cf8b; }
+					</style>
+					<defs>
+						<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+							<path d="M0 0 L10 5 L0 10 z" fill="#444" />
+						</marker>
+					</defs>
+					<!-- Entities -->
+					<rect class="ent" x="40" y="40" width="180" height="150" rx="8"/>
+					<text class="title" x="50" y="60">Users</text>
+					<text class="pk" x="50" y="80">PK id</text>
+					<text class="attr" x="50" y="98">email</text>
+					<text class="attr" x="50" y="116">name</text>
+					<text class="attr" x="50" y="134">role</text>
+					<text class="attr" x="50" y="152">createdAt</text>
+
+					<rect class="ent" x="270" y="40" width="190" height="170" rx="8"/>
+					<text class="title" x="280" y="60">Posts</text>
+					<text class="pk" x="280" y="80">PK id</text>
+					<text class="attr" x="280" y="98">authorId (FK→Users.id)</text>
+					<text class="attr" x="280" y="116">title</text>
+						<text class="attr" x="280" y="134">slug</text>
+					<text class="attr" x="280" y="152">published</text>
+					<text class="attr" x="280" y="170">createdAt</text>
+
+					<rect class="ent" x="520" y="40" width="170" height="140" rx="8"/>
+					<text class="title" x="530" y="60">Tags</text>
+					<text class="pk" x="530" y="80">PK id</text>
+					<text class="attr" x="530" y="98">name</text>
+					<text class="attr" x="530" y="116">slug</text>
+					<text class="attr" x="530" y="134">color</text>
+
+					<rect class="ent" x="740" y="30" width="220" height="170" rx="8"/>
+					<text class="title" x="750" y="50">PostTags (Join)</text>
+					<text class="pk" x="750" y="70">PK id</text>
+					<text class="attr" x="750" y="88">postId (FK→Posts.id)</text>
+					<text class="attr" x="750" y="106">tagId (FK→Tags.id)</text>
+					<text class="attr" x="750" y="124">createdAt</text>
+
+					<rect class="ent" x="40" y="250" width="210" height="160" rx="8"/>
+					<text class="title" x="50" y="270">GuestbookEntries</text>
+					<text class="pk" x="50" y="290">PK id</text>
+					<text class="attr" x="50" y="308">userName</text>
+					<text class="attr" x="50" y="326">message</text>
+					<text class="attr" x="50" y="344">status (pending|approved)</text>
+					<text class="attr" x="50" y="362">createdAt</text>
+
+					<rect class="ent" x="290" y="250" width="230" height="160" rx="8"/>
+					<text class="title" x="300" y="270">ContactMessages</text>
+					<text class="pk" x="300" y="290">PK id</text>
+					<text class="attr" x="300" y="308">name</text>
+					<text class="attr" x="300" y="326">email</text>
+					<text class="attr" x="300" y="344">subject</text>
+					<text class="attr" x="300" y="362">message</text>
+
+					<rect class="ent" x="560" y="250" width="210" height="140" rx="8"/>
+					<text class="title" x="570" y="270">NewsletterSubscribers</text>
+					<text class="pk" x="570" y="290">PK id</text>
+					<text class="attr" x="570" y="308">email</text>
+					<text class="attr" x="570" y="326">name</text>
+					<text class="attr" x="570" y="344">subscribedAt</text>
+
+					<rect class="ent" x="820" y="250" width="160" height="140" rx="8"/>
+					<text class="title" x="830" y="270">Uploads</text>
+					<text class="pk" x="830" y="290">PK id</text>
+					<text class="attr" x="830" y="308">originalName</text>
+					<text class="attr" x="830" y="326">mimeType</text>
+					<text class="attr" x="830" y="344">url</text>
+
+					<!-- Connectors -->
+					<line class="connector" x1="220" y1="120" x2="270" y2="120" />
+					<line class="connector" x1="460" y1="120" x2="520" y2="120" />
+					<line class="connector" x1="690" y1="120" x2="740" y2="120" />
+					<line class="connector" x1="880" y1="200" x2="880" y2="250" />
+
+					<rect class="note" x="40" y="430" width="940" height="50" rx="6" />
+					<text x="50" y="450" fill="#444">Notes: One-to-many Users→Posts; Many-to-many Posts↔Tags via PostTags; Independent engagement entities (GuestbookEntries, ContactMessages); NewsletterSubscribers stand-alone; Uploads referenced by Posts or other entities (not shown).</text>
+				</svg>
+				<figcaption style="margin-top:12px;font-size:.85rem;color:#555">ERD illustrating core relational structure. Diagram can be replaced with a higher fidelity modeling export.</figcaption>
+			</figure>
+
+			<h2>Data Flow Diagram (Context & Level 1)</h2>
+			<figure class="card" style="overflow:visible">
+				<svg width="100%" height="auto" viewBox="0 0 1000 420" preserveAspectRatio="xMinYMin meet" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Roboto, Arial" font-size="12">
+					<style>
+						.proc { fill:#0d6efd; stroke:#0d6efd; stroke-width:1.4; }
+						.ext { fill:#ffffff; stroke:#444; stroke-width:1.4; }
+						.store { fill:#eef3fb; stroke:#2d6cdf; stroke-width:1.4; }
+						.arrow { stroke:#444; stroke-width:1.2; marker-end:url(#dfdArrow); }
+						.lbl { fill:#111; font-weight:600; }
+					</style>
+					<defs>
+						<marker id="dfdArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+							<path d="M0 0 L10 5 L0 10 z" fill="#444" />
+						</marker>
+					</defs>
+					<!-- External Entities -->
+					<rect class="ext" x="40" y="40" width="160" height="70" rx="8" />
+					<text class="lbl" x="60" y="70">Visitor / User</text>
+
+					<rect class="ext" x="40" y="160" width="160" height="70" rx="8" />
+					<text class="lbl" x="60" y="190">Admin</text>
+
+					<!-- Processes -->
+					<circle class="proc" cx="420" cy="80" r="55" />
+					<text fill="#fff" x="380" y="82" font-weight="600">Front-End</text>
+					<text fill="#fff" x="398" y="100" font-size="11">(Angular)</text>
+
+					<circle class="proc" cx="660" cy="80" r="55" />
+					<text fill="#fff" x="630" y="78" font-weight="600">API</text>
+					<text fill="#fff" x="618" y="96" font-size="11">(.NET Core)</text>
+
+					<circle class="proc" cx="660" cy="220" r="55" />
+					<text fill="#fff" x="627" y="218" font-weight="600">Search</text>
+					<text fill="#fff" x="618" y="236" font-size="11">Index Logic</text>
+
+					<!-- Data Stores -->
+					<rect class="store" x="840" y="40" width="140" height="70" rx="6" />
+					<text class="lbl" x="855" y="70">Primary DB</text>
+					<rect class="store" x="840" y="150" width="140" height="70" rx="6" />
+					<text class="lbl" x="850" y="180">LocalStorage Index</text>
+
+					<!-- Flows -->
+					<line class="arrow" x1="200" y1="75" x2="365" y2="75" />
+					<text x="240" y="65">Input / Navigation</text>
+					<line class="arrow" x1="475" y1="80" x2="605" y2="80" />
+					<text x="500" y="70">REST / JSON</text>
+					<line class="arrow" x1="715" y1="80" x2="840" y2="80" />
+					<text x="740" y="70">CRUD Ops</text>
+					<line class="arrow" x1="715" y1="220" x2="840" y2="185" />
+					<text x="735" y="200">Index Persist</text>
+					<line class="arrow" x1="840" y1="120" x2="700" y2="160" />
+					<text x="760" y="140">Query Data</text>
+					<line class="arrow" x1="475" y1="100" x2="610" y2="210" />
+					<text x="520" y="150">Search Request</text>
+					<line class="arrow" x1="610" y1="230" x2="470" y2="130" />
+					<text x="520" y="200">Results + Context</text>
+					<line class="arrow" x1="200" y1="190" x2="365" y2="105" />
+					<text x="250" y="150">Admin Actions</text>
+					<line class="arrow" x1="365" y1="60" x2="200" y2="60" />
+					<text x="250" y="50">Rendered Content</text>
+				</svg>
+				<figcaption style="margin-top:12px;font-size:.85rem;color:#555">Context & Level 1 DFD showing primary actors, processes, and data stores. Replace with BPMN/UML diagrams if desired.</figcaption>
+			</figure>
+
+			<h2>Screen Designs (Detailed Listing)</h2>
+			<div class="two-col">
+				<div class="card">
+					<h3>Input Screens</h3>
+					<ul>
+						<li>Login / Register Forms</li>
+						<li>Contact Submission Form</li>
+						<li>Guestbook Entry Form</li>
+						<li>Blog Post Editor (Admin)</li>
+						<li>Search Overlay (Command Palette)</li>
+						<li>Newsletter Subscription Form</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h3>Output Screens</h3>
+					<ul>
+						<li>Projects Listing & Project Detail</li>
+						<li>Blog Post View (SEO meta applied)</li>
+						<li>Guestbook Approved Entries Board</li>
+						<li>Search Results Panel (context excerpts)</li>
+						<li>Admin Dashboard (Posts/Tags/Stats)</li>
+						<li>PDF Resume Viewer</li>
+					</ul>
+				</div>
+			</div>
+			<h2>Screen Designs (Placeholders)</h2>
+			<div class="two-col">
+				<div class="placeholder">Input Screens: Login, Register, Contact, Guestbook Submission, Blog Editor, Search Overlay.</div>
+				<div class="placeholder">Output Screens: Projects List, Blog Post View, Guestbook Approved, Search Results.</div>
+			</div>
+			<h2>Testing Methodology (Jasmine + Karma)</h2>
+			<ul>
+				<li>Unit: Services (search scoring, index stats), guards, interceptors.</li>
+				<li>Component: UI rendering & keyboard interaction (search overlay).</li>
+				<li>Mocking: HTTP calls via Angular testing utilities.</li>
+				<li>Coverage Target: ≥80% for critical logic.</li>
+			</ul>
+			<h2>Test Report (Placeholder)</h2>
+			<div class="placeholder">Sections: Summary, Coverage Metrics, Passed/Failed Cases, Performance Snapshots.</div>
+			<h2>Printouts (Placeholders)</h2>
+			<div class="placeholder">Blog Module Code | SearchIndexService | Auth Guard & Interceptor (to insert later).</div>
+			<h2>Code Sheet Index (Placeholder)</h2>
+			<div class="placeholder">Reserve page listing with filenames for future code excerpts.</div>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- 11. User / Operational Manual -->
+		<section id="section-11">
+			<div class="section-meta">SECTION 11</div>
+			<h1 class="section-title" id="section-11">User / Operational Manual</h1>
+			<h2>Access & Roles</h2>
+			<ul>
+				<li><strong>Guest:</strong> View content, submit contact/guestbook.</li>
+				<li><strong>Admin:</strong> Moderate guestbook, manage posts/tags, view submissions, manage SEO.</li>
+			</ul>
+			<h2>Security Aspects</h2>
+			<ul>
+				<li>JWT header-based auth; plan for refresh token rotation.</li>
+				<li>CORS restricts origins to trusted domains.</li>
+				<li>Input validation (Zod + backend FluentValidation).</li>
+				<li>Prospective rate limiting for spam endpoints.</li>
+			</ul>
+			<h2>Backup & Recovery</h2>
+			<ul>
+				<li>Database: Daily automated snapshots.</li>
+				<li>Uploads: Versioned storage with lifecycle rules.</li>
+				<li>Search Index: Reconstructable, not primary backup target.</li>
+				<li>Recovery Steps: Detect → Assess → Rollback → Restore snapshot → Smoke test.</li>
+			</ul>
+			<h2>Operational Controls</h2>
+			<ul>
+				<li>Error Monitoring (planned) – integrate Application Insights / Sentry.</li>
+				<li>Performance Profiling – Lighthouse & Web Vitals.</li>
+				<li>Deployment Checklist – environment vars, SSL, CORS, minification.</li>
+			</ul>
+			<h2>Administrative Tasks</h2>
+			<ul>
+				<li>Manage featured posts.</li>
+				<li>Moderate guestbook entries.</li>
+				<li>Trigger manual index rebuild if required.</li>
+				<li>Update SEO metadata for new routes.</li>
+			</ul>
+			<h2>User Guidance</h2>
+			<ul>
+				<li>Use <code>Ctrl/Cmd + K</code> for global search.</li>
+				<li>Browse projects for categorized expertise showcase.</li>
+				<li>Leave constructive guestbook feedback.</li>
+			</ul>
+			<h2>Security Controls Summary</h2>
+			<ul>
+				<li>HTTPS transport security.</li>
+				<li>Token-based authorization protecting sensitive endpoints.</li>
+				<li>Role-based filtering for admin actions.</li>
+				<li>Input sanitation & validation prevents injection vectors.</li>
+			</ul>
+			<div class="page-break"></div>
+		</section>
+
+		<!-- Appendices -->
+		<section id="appendices">
+			<div class="section-meta">APPENDICES</div>
+			<h1 class="section-title" id="appendices">Appendices</h1>
+			<div class="placeholder"><strong>Appendix A:</strong> Detailed Test Case Matrix (Insert later)</div>
+			<div class="placeholder"><strong>Appendix B:</strong> Performance Benchmark Results (Insert later)</div>
+			<div class="placeholder"><strong>Appendix C:</strong> Deployment Strategy Summary (Refer to DEPLOYMENT_STRATEGY.md)</div>
+			<div class="placeholder"><strong>Appendix D:</strong> Search System Extended Analytics Roadmap (Insert later)</div>
+		</section>
+	</main>
+
+	<footer>
+		<p>Portfolio 2.0 Project Report • Generated HTML Format • © (Add Your Name) 2025</p>
+	</footer>
+</body>
+</html>

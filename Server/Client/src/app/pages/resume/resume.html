@@ -1,0 +1,49 @@
+<div class="body-wrapper">
+	<div class="resume-wrapper">
+		<div class="resume-header glass-card">
+			<h1>Professional Background & Experience</h1>
+			<div *ngIf="!loading && !error && pdfSrc" class="pdf-viewer-container glass-card">
+			<ngx-extended-pdf-viewer 
+				[src]="pdfSrc"
+				[height]="height"
+				[zoom]="zoom"
+				[showBookModeButton]="showBookModeButton"
+				[showToolbar]="showToolbar"
+				[showSidebarButton]="showSidebarButton"
+				[showFindButton]="showFindButton"
+				[showPagingButtons]="showPagingButtons"
+				[showZoomButtons]="showZoomButtons"
+				[showPresentationModeButton]="showPresentationModeButton"
+				[showOpenFileButton]="showOpenFileButton"
+				[showPrintButton]="showPrintButton"
+				[showDownloadButton]="showDownloadButton"
+				[showSecondaryToolbarButton]="showSecondaryToolbarButton"
+				[showRotateButton]="showRotateButton"
+				[showHandToolButton]="showHandToolButton"
+				[showSpreadButton]="showSpreadButton"
+				[showPropertiesButton]="showPropertiesButton"
+				[showCommentEditor]="showCommentEditor"
+				[showDrawEditor]="showDrawEditor"
+				[showHighlightEditor]="showHighlightEditor"
+				[showTextEditor]="showTextEditor"
+				[showStampEditor]="showStampEditor"
+				[showBookModeButton]="showBookModeButton"
+				backgroundColor="#transparent"
+				[textLayer]="true"
+				[showBorders]="false"
+				(pdfLoaded)="onPdfLoadComplete()"
+				(pdfLoadingFailed)="onPdfLoadFailed($event)">
+			</ngx-extended-pdf-viewer>
+		</div>
+		</div>
+
+		<div *ngIf="loading" class="resume-loading glass-card">
+			<div class="loading-spinner"></div>
+			<p>Loading resume...</p>
+		</div>
+
+		<div *ngIf="error" class="resume-error glass-card">
+			<p>{{ error }}</p>
+		</div>
+	</div>
+</div>

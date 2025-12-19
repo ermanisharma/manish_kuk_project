@@ -1,0 +1,27 @@
+<mat-card class="glass-card-small project-glass">
+    <mat-card-header>
+        <mat-card-title>{{ project.title }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <p>{{ project.description }}</p>
+        <div class="badges" *ngIf="project.roles?.length">
+            <span class="role-badge" *ngFor="let r of visibleRoles(); let i = index" [style.--badge-index]="i" [attr.data-badge]="r" [ngClass]="getBadgeClass(r, true)">{{ r }}</span>
+        </div>
+        <div class="badges" *ngIf="project.technologies?.length">
+            <span class="role-badge" *ngFor="let t of visibleTechnologies(); let i = index" [style.--badge-index]="i" [attr.data-badge]="t" [ngClass]="getBadgeClass(t)">{{ t }}</span>
+        </div>
+        <button *ngIf="showToggle()" type="button" class="toggle-btn" (click)="toggleExpand()" [attr.aria-expanded]="expanded">
+          {{ expanded ? 'Show Less' : 'Show More' }}
+        </button>
+    </mat-card-content>
+    <mat-card-actions>
+        <a mat-raised-button color="accent" [href]="project.liveLink" target="_blank" *ngIf="project.liveLink"
+           [attr.aria-label]="'Open live demo of ' + project.title">
+            <mat-icon>launch</mat-icon> <span class="visually-hidden">Live demo for </span>Live Demo
+        </a>
+        <a mat-button [href]="project.repoLink" target="_blank"
+           [attr.aria-label]="'View source code on GitHub for ' + project.title">
+            <mat-icon>code</mat-icon> <span class="visually-hidden">Source code for </span>Code (GitHub)
+        </a>
+    </mat-card-actions>
+</mat-card>

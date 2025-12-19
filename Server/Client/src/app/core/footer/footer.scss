@@ -1,0 +1,129 @@
+// Two-row glassmorphic footer
+.footer-bar {
+  display:flex; flex-direction:column; gap:0; width:100%;
+  background: var(--menu-bg);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  border-top: 1px solid var(--glass-border);
+  font-family:'Inter','Roboto',sans-serif; font-size:0.95rem; color: var(--menu-item-color);
+  /* Remove fixed positioning so footer stays at the end of the page */
+  position: static;
+  left: unset;
+  bottom: unset;
+  z-index: auto;
+  padding:0.4rem 0;
+}
+
+.footer-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.5rem, 6vw, 3rem);
+  display:flex;
+  flex-direction:column;
+  gap:0.4rem;
+  box-sizing:border-box;
+}
+
+/* Brand logo styling (shared with header) */
+.brand-logo {
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  margin-bottom: 0.7rem;
+  background: linear-gradient(90deg, #5de0e6, #005aad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.footer-row{ display:flex; justify-content:space-between; align-items:center; width:100%; }
+.footer-top{
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+.footer-bottom {
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.95rem;
+  justify-content: space-between;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.footer-links{ display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+
+.theme-toggle{ display:flex; align-items:center; background:var(--bg-secondary); border-radius:2rem; border:1px solid var(--border-subtle); padding:3px 8px; box-shadow:0 4px 14px -4px rgba(0,0,0,0.35); }
+.theme-btn{ background:none; border:none; outline:none; color:var(--text-tertiary); border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; transition:background .25s,color .25s, box-shadow .25s; margin:0 3px; padding:0; cursor:pointer; }
+.theme-btn.active, .theme-btn:hover{ background:var(--accent-primary); color:#fff; box-shadow:0 2px 8px -2px rgba(0,0,0,0.4); }
+
+.theme-btn mat-icon {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  line-height: 16px !important;
+}
+
+.footer-icon {
+  color: #d0d0d0;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  transition: color .25s, transform .25s;
+  padding: 0.25rem;
+  border-radius: 50%;
+  background: none;
+}
+.footer-icon:hover {
+  color: var(--accent-primary);
+  background: var(--bg-secondary);
+  transform: translateY(-2px) scale(1.08);
+}
+
+.footer-icon-svg {
+  font-size: 1.15em;
+  color: white;
+  display: inline-block;
+  transition: inherit;
+}
+
+// Light theme overrides for footer icons
+:host-context(body.light-mode) .footer-icon-svg {
+  color: #111827;
+}
+
+:host-context(body.light-mode) .footer-icon:hover .footer-icon-svg {
+  color: var(--accent-primary);
+}
+
+// prefers-color-scheme handled via app-level class `body.light-mode`/`body.dark-mode` above
+
+.footer-link{ color: var(--link-color); text-decoration:none; transition:color .25s; }
+.footer-link:hover{ color: var(--link-hover-color); }
+
+.footer-copyright{ color: var(--menu-item-color); }
+
+@media (max-width:600px){
+  .footer-inner {
+    padding: 1rem clamp(0.75rem, 4vw, 1.25rem);
+    font-size: 0.85rem;
+  }
+  .footer-top {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  .footer-links {
+    justify-content: center;
+  }
+}

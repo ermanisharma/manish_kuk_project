@@ -1,0 +1,67 @@
+###########################################
+# Visual Studio and .NET Core Ignored Files
+###########################################
+[Bb]in/
+[Oo]bj/
+.vs/
+*.pdb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vsp
+*.vspx
+*.psess
+*.cvproj
+*.sqlite
+*.njsproj
+*.webproj
+*.opensdf
+*.docstates
+*.vshost.*
+*Client/node_modules/
+*Client/dist/
+
+# Visual Studio Code
+.vscode/
+
+# Project files and folders to ignore
+**/*.bak
+**/*.log
+**/*.tmp
+**/*.obj
+
+# Package Manager Ignore Files
+# NuGet packages
+
+# End of NuGet
+
+###########################################
+# Node/Angular Ignored Files (Client)
+###########################################
+# Dependencies
+/Client/node_modules
+
+# Distribution folders
+/Client/dist
+/Client/out-tsc
+
+# Unit test coverage reports
+/Client/coverage
+
+# Environment files
+/Client/src/environments/*.ts
+/Client/src/environments/*.js
+
+# TypeScript cache
+/Client/.angular/cache
+
+# Logs
+/Client/npm-debug.log*
+/Client/yarn-debug.log*
+/Client/yarn-error.log*
+/Client/lerna-debug.log*
+
+# Other temporary files
+/Client/temp
+Server/Client/~$ummary.docx

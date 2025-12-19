@@ -1,0 +1,202 @@
+@use '../../shared/styles/glassmorphism' as glassmorphism;
+// Scoped styles for project cards adopting glassmorphism.
+:host { display: block; }
+
+.visually-hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0 0 0 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+mat-card.project-glass {
+  background: linear-gradient(145deg, var(--bg-card), var(--bg-elevated)) !important;
+  backdrop-filter: blur(8px) saturate(115%);
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+  padding: clamp(.85rem, 2.2vw, 1.15rem) clamp(.8rem,2vw,1rem) clamp(.85rem,2.2vw,1.15rem);
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  position: relative;
+	overflow: visible; // allow hover shadow to show fully
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+
+mat-card.project-glass::before,
+mat-card.project-glass::after { pointer-events: none; }
+
+mat-card.project-glass mat-card-title,
+mat-card.project-glass h3 {
+	color: var(--accent-primary); // Blue similar to timeline company
+	font-weight:600;
+	text-shadow:none;
+	font-size: .9rem; // Match timeline font size
+	letter-spacing: .4px;
+}
+
+mat-card.project-glass p { color: var(--text-secondary); line-height:1.55; }
+
+mat-card.project-glass:hover {
+	background: linear-gradient(145deg, var(--bg-elevated), var(--bg-card)) !important;
+	border-color: var(--accent-primary);
+	box-shadow: 0 8px 20px rgba(0,0,0,0.45), 0 0 0 1px rgba(93,224,230,0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	mat-card.project-glass,
+	mat-card.project-glass:hover {
+		transition: none !important;
+		animation: none !important;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
+	}
+	.role-badge { animation: none !important; opacity:1; transform:none; }
+}
+
+mat-card.project-glass a[mat-button],
+mat-card.project-glass a[mat-raised-button] { color: var(--accent-blue) !important; font-weight:500; text-decoration:none; }
+mat-card.project-glass a[mat-button]:hover,
+mat-card.project-glass a[mat-raised-button]:hover { text-decoration:underline; }
+mat-card.project-glass a[mat-button]:focus,
+mat-card.project-glass a[mat-raised-button]:focus {
+	outline: 2px solid var(--primary-purple);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 3px rgba(93,224,230,0.35);
+	border-radius: .5rem;
+	text-decoration: none;
+}
+
+// Light theme overrides aligned with variable system
+:host-context(body.light-mode) mat-card.project-glass {
+	background: var(--bg-card) !important;
+	border: 1px solid var(--border-medium);
+	box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+:host-context(body.light-mode) mat-card.project-glass mat-card-title,
+:host-context(body.light-mode) mat-card.project-glass h3 {
+	color: var(--text-primary);
+}
+
+:host-context(body.light-mode) mat-card.project-glass p,
+:host-context(body.light-mode) mat-card.project-glass mat-card-content {
+	color: var(--text-primary);
+}
+
+:host-context(body.light-mode) mat-card.project-glass:hover {
+	background: var(--bg-elevated) !important;
+	border-color: var(--primary-purple);
+}
+
+:host-context(body.light-mode) mat-card.project-glass a[mat-button],
+:host-context(body.light-mode) mat-card.project-glass a[mat-raised-button] {
+	color: var(--accent-blue) !important;
+}
+
+// Chip / badge styling reused from projects page (scoped locally)
+.badges { display:flex; flex-wrap:wrap; gap:4px; margin:.4rem 0 .3rem; }
+.role-badge {
+	font-size: .55rem;
+	line-height:1;
+	padding:4px 6px 4px 6px;
+	border-radius:.55rem;
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	border:1px solid var(--border-subtle);
+	letter-spacing:.35px;
+	font-weight:600;
+	text-transform:uppercase;
+	opacity:1; // ensure always visible
+	transform:none; // no initial offset
+}
+// Removed fade-in animation for instant rendering
+.role-badge[data-badge^='Angular'],
+.role-badge[data-badge^='.NET'],
+.role-badge[data-badge='AWS S3'],
+.role-badge[data-badge='Docker'] { background: var(--accent-primary); color: var(--on-accent); border:none; }
+.role-badge[data-badge*='SQL'], .role-badge[data-badge='MySQL'] { background: var(--bg-primary); color: var(--text-primary); border:1px solid var(--bg-card); }
+.role-badge[data-badge='Lead Developer'],
+.role-badge[data-badge='Product Developer'],
+.role-badge[data-badge='Report Developer'],
+.role-badge[data-badge='Full Stack Developer'],
+.role-badge[data-badge='Backend Developer'],
+.role-badge[data-badge='Frontend Developer'] { background: var(--badge-role-gradient); color: var(--on-accent); border:none; }
+
+// Toggle button (Show More / Show Less)
+.toggle-btn {
+	margin-top:.3rem;
+	font-size:.58rem;
+	padding:.3rem .55rem;
+	border-radius:.45rem;
+	background: var(--bg-secondary);
+	color: var(--text-secondary);
+	border:1px solid var(--border-medium);
+	cursor:pointer;
+	transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.toggle-btn:hover { background: var(--bg-elevated); color: var(--text-primary); border-color: var(--accent-primary); }
+.toggle-btn:focus { outline:2px solid var(--accent-primary); outline-offset:2px; }
+
+// Category color classes
+.role-badge.badge-role { background: var(--badge-role-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-fw { background: var(--badge-fw-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-backend { background: var(--badge-backend-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-db { background: var(--badge-db-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-tool { background: var(--badge-tool-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-cloud { background: var(--badge-cloud-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-ui { background: var(--badge-ui-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-data { background: var(--badge-data-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-lang { background: var(--badge-lang-gradient); color: var(--on-accent); border:none; }
+.role-badge.badge-generic { background: var(--bg-secondary); color: var(--text-secondary); border:1px solid var(--border-subtle); }
+
+// Light mode adjustments (ensure contrast)
+:host-context(body.light-mode) .role-badge.badge-db,
+:host-context(body.light-mode) .role-badge.badge-cloud { filter: brightness(1.05) saturate(1.1); }
+:host-context(body.light-mode) .role-badge.badge-generic { background: var(--bg-secondary); color: var(--text-primary); }
+
+/* Reinstate colored badges inside project cards with higher specificity
+	 to override temporary global `!important` rules. These use
+	 `mat-card.project-glass` as the anchor and reapply the gradients/colors
+	 with `!important` so the intended accents show in both themes. */
+mat-card.project-glass .role-badge[data-badge^='Angular'],
+mat-card.project-glass .role-badge[data-badge^='.NET'],
+mat-card.project-glass .role-badge[data-badge='AWS S3'],
+mat-card.project-glass .role-badge[data-badge='Docker'] {
+	background: var(--accent-primary) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+mat-card.project-glass .role-badge[data-badge*='SQL'],
+mat-card.project-glass .role-badge[data-badge='MySQL'] {
+	background: var(--bg-primary) !important;
+	color: var(--text-primary) !important;
+	border: 1px solid var(--bg-card) !important;
+}
+
+mat-card.project-glass .role-badge[data-badge='Lead Developer'],
+mat-card.project-glass .role-badge[data-badge='Product Developer'],
+mat-card.project-glass .role-badge[data-badge='Report Developer'],
+mat-card.project-glass .role-badge[data-badge='Full Stack Developer'],
+mat-card.project-glass .role-badge[data-badge='Backend Developer'],
+mat-card.project-glass .role-badge[data-badge='Frontend Developer'] {
+	background: var(--badge-role-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+/* Category classes (mirror the existing badge-* classes but scoped to project cards) */
+mat-card.project-glass .role-badge.badge-role { background: linear-gradient(135deg,#5de0e6,#005aad) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-fw { background: linear-gradient(135deg,#5de0e6,#005aad) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-backend { background: linear-gradient(135deg,#4f46e5,#7c3aed) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-db { background: linear-gradient(135deg,#0f766e,#0d9488) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-tool { background: linear-gradient(135deg,#6d28d9,#9333ea) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-cloud { background: linear-gradient(135deg,#047857,#10b981) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-ui { background: linear-gradient(135deg,#f59e0b,#f97316) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-data { background: linear-gradient(135deg,#dc2626,#ef4444) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-lang { background: linear-gradient(135deg,#1e3a8a,var(--accent-blue)) !important; color:#fff !important; border:none !important; }
+mat-card.project-glass .role-badge.badge-generic { background: var(--bg-secondary) !important; color: var(--text-secondary) !important; border:1px solid var(--border-subtle) !important; }

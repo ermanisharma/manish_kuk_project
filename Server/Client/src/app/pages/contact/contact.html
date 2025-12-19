@@ -1,0 +1,37 @@
+<div class="body-wrapper contact-narrow">
+  <div class="contact-header">
+    <h1>Contact</h1>
+    <p>Get in touch with me. I'd love to hear from you!</p>
+  </div>
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form glass-card-form">
+
+    <mat-form-field appearance="outline">
+        <mat-label>Your Name</mat-label>
+        <input matInput formControlName="name">
+        <mat-error *ngIf="contactForm.get('name')?.hasError('required')">Name is required.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Your Email</mat-label>
+        <input matInput formControlName="email" type="email">
+        <mat-error *ngIf="contactForm.get('email')?.hasError('required')">Email is required.</mat-error>
+        <mat-error *ngIf="contactForm.get('email')?.hasError('email')">Please enter a valid email.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Your Message</mat-label>
+        <textarea matInput formControlName="message" rows="5"></textarea>
+        <mat-error *ngIf="contactForm.get('message')?.hasError('required')">Message is required.</mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid || isSending">
+        <mat-icon *ngIf="isSending">sync</mat-icon> {{ isSending ? 'Sending...' : 'Send Message' }}
+    </button>
+    <p class="status-message success" *ngIf="messageStatus === 'success'">
+        <mat-icon>check_circle</mat-icon> Thank you! Your message has been sent.
+    </p>
+    <p class="status-message error" *ngIf="messageStatus === 'error'">
+        <mat-icon>warning</mat-icon> Sorry, there was an error sending your message.
+    </p>
+</form>
+</div>

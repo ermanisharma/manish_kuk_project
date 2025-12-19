@@ -1,0 +1,42 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { MatDialog } from '@angular/material/dialog';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    const mockDialog = jasmine.createSpyObj('MatDialog', ['open'], { openDialogs: [] });
+
+    await TestBed.configureTestingModule({
+      imports: [App, NoopAnimationsModule],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        { provide: MatDialog, useValue: mockDialog }
+      ]
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should have correct title', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app.title).toBe('CodenzaHub');
+  });
+
+  it('should render header and footer', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('app-header')).toBeTruthy();
+    expect(compiled.querySelector('app-footer')).toBeTruthy();
+  });
+});
+

@@ -1,0 +1,75 @@
+/**
+ * SURFACE UTILITIES (Restored)
+ *
+ * Provides lightweight glass / frosted surface helpers composed on top of
+ * existing theme CSS variables declared in `styles.scss`.
+ *
+ * Goals:
+ * - Consistent backdrop blur + saturation stack
+ * - Variable-driven backgrounds (auto adapt light/dark)
+ * - Tokenized elevation tiers
+ * - Focus accessibility utilities
+ */
+
+// Base backdrop stack
+@mixin surface-backdrop($blur: 22px, $saturate: 1.25) {
+	backdrop-filter: blur($blur) saturate($saturate);
+	-webkit-backdrop-filter: blur($blur) saturate($saturate);
+}
+
+// Elevation shadows (subtle, medium, strong)
+@mixin surface-shadow($level: 1) {
+	@if $level == 1 { box-shadow: 0 4px 16px -6px rgba(0,0,0,.25); }
+	@else if $level == 2 { box-shadow: 0 8px 28px -8px rgba(0,0,0,.35); }
+	@else if $level == 3 { box-shadow: 0 12px 40px -10px rgba(0,0,0,.45); }
+}
+
+// Unified border token
+@mixin surface-border($alpha: .25) {
+	border: 1px solid rgba(255,255,255,$alpha);
+}
+
+// Generic surface mixin
+@mixin glass-surface($bg: var(--glass-bg), $border-alpha: .25, $shadow: 1, $blur: 22px) {
+	background: $bg;
+	@include surface-border($border-alpha);
+	@include surface-shadow($shadow);
+	@include surface-backdrop($blur);
+}
+
+// Restored utility classes
+.glass-surface { @include glass-surface(var(--glass-bg), .25, 1, 22px); border-radius: 18px; }
+.glass-surface--soft { @include glass-surface(var(--glass-bg), .18, 1, 18px); border-radius: 16px; }
+.glass-surface--dense { @include glass-surface(rgba(0,0,0,.35), .28, 2, 26px); border-radius: 20px; }
+.glass-surface--alt { @include glass-surface(linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)), .22, 2, 28px); border-radius: 24px; }
+
+// Interactive state helpers
+.glass-surface, .glass-surface--soft, .glass-surface--dense, .glass-surface--alt {
+	position: relative;
+	transition: background .35s cubic-bezier(.4,0,.2,1), box-shadow .35s cubic-bezier(.4,0,.2,1), transform .35s cubic-bezier(.4,0,.2,1);
+	&.is-hoverable:hover { transform: translateY(-2px); box-shadow: 0 12px 38px -10px rgba(0,0,0,.45); }
+	&.is-active { outline: 2px solid rgba(255,255,255,.5); }
+}
+
+// Focus outline utility (keyboard accessibility)
+.focus-ring {
+	outline: 2px solid #7dd3fc;
+	outline-offset: 3px;
+	border-radius: inherit;
+}
+
+// Density helpers
+.surface-padding-sm { padding: .75rem 1rem; }
+.surface-padding-md { padding: 1rem 1.35rem; }
+.surface-padding-lg { padding: 1.35rem 1.75rem; }
+
+/* Light mode overrides: now controlled via `body.light-mode` classes applied by initializer */
+body.light-mode .glass-surface { background: rgba(255,255,255,.65); }
+body.light-mode .glass-surface--soft { background: rgba(255,255,255,.55); }
+body.light-mode .glass-surface--dense { background: rgba(255,255,255,.75); }
+body.light-mode .glass-surface--alt { background: linear-gradient(135deg, rgba(255,255,255,.75), rgba(255,255,255,.55)); }
+
+@media (prefers-reduced-motion: reduce) {
+	.glass-surface, .glass-surface--soft, .glass-surface--dense, .glass-surface--alt { transition: none; }
+}
+

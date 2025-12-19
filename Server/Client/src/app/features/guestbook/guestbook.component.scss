@@ -1,0 +1,291 @@
+.guestbook-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+
+  .guestbook-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .entry-form-section,
+  .entries-section {
+    margin-bottom: 4rem;
+
+      h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        color: var(--text-primary);
+      }
+  }
+
+  // Form now uses .glass-card-form global variant
+  .entry-form {
+    padding: 0; // reset internal padding; outer variant supplies
+    background: transparent;
+    border: none;
+
+    .form-group {
+      margin-bottom: 1.5rem;
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+
+        input,
+        textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--border-medium);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: var(--accent-blue);
+          box-shadow: 0 0 0 3px rgba(var(--accent-primary-rgb), 0.08);
+        }
+
+        &.error {
+          border-color: var(--error-color);
+          box-shadow: 0 0 0 3px var(--error-bg);
+        }
+
+        &::placeholder {
+          color: var(--text-tertiary);
+        }
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .character-count {
+        text-align: right;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+      }
+
+      .error-message {
+        margin-top: 0.5rem;
+        color: var(--error-color);
+        font-size: 0.875rem;
+      }
+    }
+
+      .submit-btn {
+      background: var(--accent-blue);
+      color: var(--on-accent);
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background: var(--accent-blue);
+        transform: translateY(-2px);
+      }
+
+      &:disabled {
+        background: var(--text-tertiary);
+        cursor: not-allowed;
+        transform: none;
+      }
+    }
+
+    .success-message {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-radius: 8px;
+      font-weight: 500;
+    }
+  }
+
+  .entries-list {
+    .entry-card {
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .entry-header {
+        margin-bottom: 1rem;
+
+        .entry-author {
+          display: flex;
+          align-items: center;
+
+          .author-avatar {
+            margin-right: 1rem;
+
+            img {
+              width: 48px;
+              height: 48px;
+              border-radius: 50%;
+              object-fit: cover;
+            }
+          }
+
+          .author-info {
+            .author-name {
+              margin: 0 0 0.25rem 0;
+              font-size: 1.125rem;
+              font-weight: 600;
+
+                  a {
+                    color: var(--accent-blue);
+                    text-decoration: none;
+
+                    &:hover {
+                      text-decoration: underline;
+                    }
+                  }
+
+              span {
+                color: #111827;
+              }
+            }
+
+            .entry-date {
+              color: #6b7280;
+              font-size: 0.875rem;
+            }
+          }
+        }
+      }
+
+      .entry-content p { margin: 0; line-height: 1.55; }
+    }
+  }
+
+  .empty-state,
+  .loading-state {
+    text-align: center;
+    padding: 2.5rem 1.75rem;
+
+    h3 {
+      margin-bottom: 1rem;
+      color: #374151;
+    }
+
+    p {
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+  }
+
+  .loading-state .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255,255,255,0.35);
+    border-top: 4px solid #5de0e6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .guestbook-container {
+    padding: 1rem;
+
+    .guestbook-header {
+      h1 {
+        font-size: 2rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+
+    .entry-form {
+      .form-group {
+        input,
+        textarea {
+          padding: 0.625rem;
+          font-size: 0.9375rem;
+        }
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 0.875rem;
+      }
+    }
+
+    .entries-list {
+      .entry-card {
+        padding: 1rem;
+
+        .entry-header {
+          .entry-author {
+            .author-avatar {
+              margin-right: 0.75rem;
+
+              img {
+                width: 40px;
+                height: 40px;
+              }
+            }
+
+            .author-info {
+              .author-name {
+                font-size: 1rem;
+              }
+
+              .entry-date {
+                font-size: 0.8125rem;
+              }
+            }
+          }
+        }
+
+        .entry-content {
+          p {
+            font-size: 0.9375rem;
+          }
+        }
+      }
+    }
+  }
+}

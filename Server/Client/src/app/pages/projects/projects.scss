@@ -1,0 +1,528 @@
+@use '../../shared/styles/glassmorphism' as glassmorphism;
+
+.projects-wide {
+	// Normalized width for better balance on large screens
+	max-width: clamp(1180px, 95vw, 1480px);
+	margin: 0 auto;
+	padding-left: clamp(1rem, 2vw, 1.6rem);
+	padding-right: clamp(1rem, 2vw, 1.6rem);
+	overflow-x: hidden; // guard against accidental horizontal scroll
+}
+
+// Responsive main wrapper grid
+.projects-wrapper {
+	width: 100%;
+	margin: 0 auto;
+	display: grid;
+	box-sizing: border-box;
+	gap: clamp(1.5rem, 3vw, 2.75rem);
+	grid-template-columns: 1fr;
+	align-items: start;
+	margin-top: clamp(1.6rem, 4vh, 3rem); // added top gap to match other pages
+}
+
+// Wider screens: two fluid columns with slight emphasis to highlights block
+@media (min-width: 880px) {
+	.projects-wrapper {
+		// Use equal fractional columns for symmetry
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1280px) {
+	.projects-wrapper {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(2rem, 2.6vw, 3.25rem);
+	}
+}
+
+.glass-card {
+	width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+.experience-card,
+.project-highlights-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	min-width: 0; // prevent flex overflow issues
+	height: 100%;
+	min-height: 500px;
+	padding: clamp(1rem, 1.8vw, 1.25rem) clamp(.95rem, 1.6vw, 1.15rem) clamp(.95rem, 1.6vw, 1.15rem);
+	border: 1px solid var(--border-medium);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+	overflow: visible; // allow child shadows to render fully
+}
+
+// Remove bright corner gradient lines inherited from base glass-card pseudo elements
+.experience-card::before,
+.experience-card::after,
+.project-highlights-card::before,
+.project-highlights-card::after {
+	display: none;
+}
+
+.experience-card h2,
+.project-highlights-card h2 {
+	margin-top: 0;
+	font-size: clamp(0.9375rem, 0.9375rem + (1.125 - 0.9375) * (100vw - 320px) / (1400 - 320), 1.125rem);
+	font-weight: 600;
+	background: var(--accent-gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	letter-spacing: .5px;
+	margin-bottom: .75rem; // tighter bottom space
+}
+
+// Light theme heading overrides
+:host-context(body.light-mode) .experience-card h2,
+:host-context(body.light-mode) .project-highlights-card h2 {
+	background: var(--heading-light-gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	text-shadow: none;
+}
+
+:host-context(body.light-mode) .project-highlights-card p {
+	color: rgba(55, 65, 81, 0.85);
+}
+
+// Timeline cards grid replacing old vertical list
+.timeline-cards-grid {
+	display: grid;
+	width: 100%;
+	gap: clamp(0.85rem, 1.3vw, 1.1rem);
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	align-items: stretch;
+}
+
+.timeline-item-card {
+	background: var(--bg-card);
+	color: var(--text-primary);
+	border: 1px solid var(--border-medium);
+	border-radius: .85rem;
+	padding: clamp(.6rem, .85vw, .75rem) clamp(.55rem, .8vw, .7rem) clamp(.6rem, .85vw, .75rem);
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: .4rem;
+	position: relative;
+	transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.timeline-item-card.hidden-card {
+	display: none;
+}
+
+.timeline-item-card:hover {
+	border-color: var(--accent-primary);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(93, 224, 230, 0.35);
+	z-index: 3;
+}
+
+.timeline-item-card:focus-within {
+	outline: none;
+	border-color: var(--accent-primary);
+	box-shadow: 0 0 0 2px var(--accent-primary), 0 0 0 5px rgba(93, 224, 230, .35);
+}
+
+.timeline-item-card strong.company {
+	color: var(--accent-primary);
+	font-weight: 600;
+	letter-spacing: .4px;
+	line-height: 1.15;
+}
+
+.timeline-item-card ul.roles {
+	list-style: disc;
+	margin: 0;
+	padding-left: 1rem;
+}
+
+.timeline-item-card ul.roles li {
+	color: var(--text-primary);
+	line-height: 1.3;
+	margin-bottom: .25rem;
+}
+
+.timeline-item-card ul.roles li:last-child {
+	margin-bottom: 0;
+}
+
+// Role badges styling
+.badges {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-left: .4rem;
+	vertical-align: middle;
+}
+
+.role-badge {
+	font-size: .6rem;
+	line-height: 1;
+	padding: 3px 6px 3px 6px;
+	border-radius: .55rem;
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	border: 1px solid var(--border-subtle);
+	letter-spacing: .4px;
+	font-weight: 600;
+	text-transform: uppercase;
+	opacity: 0;
+	transform: translateY(8px);
+	animation: badgeFadeIn .5s cubic-bezier(.4, .8, .6, 1) forwards;
+}
+
+@keyframes badgeFadeIn {
+	to {
+		opacity: 1;
+		transform: translateY(0);
+		background: var(--bg-secondary) !important;
+		color: var(--text-primary) !important;
+		border: 1px solid var(--border-subtle) !important;
+	}
+}
+
+.badges .role-badge {
+	animation-delay: calc(var(--badge-index, 0) * 80ms);
+}
+
+.role-badge[data-badge="Senior"],
+.role-badge[data-badge="Professional"] {
+	background: var(--badge-role-gradient);
+	color: var(--on-accent);
+	border: none;
+}
+
+.role-badge[data-badge="Analyst"],
+.role-badge[data-badge="Engineer"],
+.role-badge[data-badge="Developer"] {
+	background: var(--accent-primary);
+	color: var(--on-accent);
+	border: none;
+}
+
+.role-badge[data-badge="Intern"],
+.role-badge[data-badge="Trainee"] {
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	border: 1px solid var(--bg-card);
+}
+
+.role-badge[data-badge="Technology"],
+.role-badge[data-badge="Product"],
+.role-badge[data-badge="Software"] {
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	border: 1px solid var(--bg-card);
+}
+
+
+// Filter chips
+.filter-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .6rem;
+	margin: 0 0 1rem 0;
+}
+
+.filter-chips .chip {
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	border: 1px solid var(--border-medium);
+	padding: .4rem .8rem;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.filter-chips .chip:hover {
+	background: var(--bg-elevated);
+	border-color: var(--accent-primary);
+	color: var(--text-primary);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.filter-chips .chip:focus-visible {
+	outline: 2px solid var(--accent-primary);
+	outline-offset: 2px;
+}
+
+.filter-chips .chip.active {
+	background: var(--accent-primary);
+	color: var(--on-accent);
+	border-color: var(--accent-primary);
+	box-shadow: 0 6px 18px rgba(93, 224, 230, 0.25);
+}
+
+// Toggle button for expand/collapse
+.toggle-btn {
+	align-self: flex-start;
+	margin-top: .25rem;
+	padding: .35rem .6rem;
+	border-radius: .45rem;
+	background: var(--bg-secondary);
+	color: var(--text-primary);
+	border: 1px solid var(--border-medium);
+	cursor: pointer;
+	transition: background .18s ease, color .18s ease, border-color .18s ease;
+
+	&:focus {
+		outline: 2px solid var(--primary-purple);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
+		z-index: 2;
+	}
+}
+
+.toggle-btn:hover {
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	border-color: var(--accent-primary);
+}
+
+.toggle-btn:focus {
+	outline: none;
+	box-shadow: 0 0 0 2px var(--accent-primary);
+}
+
+:host-context(body.light-mode) .timeline-item-card strong.company {
+	color: var(--accent-blue);
+}
+
+:host-context(body.light-mode) .timeline-item-card ul.roles li {
+	color: var(--text-primary);
+}
+
+.timeline-item-card .role-badge[data-badge="Senior"],
+.timeline-item-card .role-badge[data-badge="Professional"],
+.timeline-item-card .role-badge[data-badge^='Angular'],
+.timeline-item-card .role-badge[data-badge^='.NET'],
+.timeline-item-card .role-badge[data-badge='AWS S3'],
+.timeline-item-card .role-badge[data-badge='Docker'] {
+	background: var(--badge-role-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge[data-badge='Developer'],
+.timeline-item-card .role-badge[data-badge='Engineer'],
+.timeline-item-card .role-badge[data-badge='Analyst'] {
+	background: var(--accent-primary) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge[data-badge*='SQL'],
+.timeline-item-card .role-badge[data-badge='MySQL'] {
+	background: var(--bg-primary) !important;
+	color: var(--text-primary) !important;
+	border: 1px solid var(--bg-card) !important;
+}
+
+.timeline-item-card .role-badge.badge-role {
+	background: var(--badge-role-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-fw {
+	background: var(--badge-fw-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-backend {
+	background: var(--badge-backend-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-db {
+	background: var(--badge-db-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-tool {
+	background: var(--badge-tool-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-cloud {
+	background: var(--badge-cloud-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-ui {
+	background: var(--badge-ui-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-data {
+	background: var(--badge-data-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-lang {
+	background: var(--badge-lang-gradient) !important;
+	color: var(--on-accent) !important;
+	border: none !important;
+}
+
+.timeline-item-card .role-badge.badge-generic {
+	background: var(--bg-secondary) !important;
+	color: var(--text-secondary) !important;
+	border: 1px solid var(--border-subtle) !important;
+}
+
+.card-content-scroll {
+	flex: 1;
+	overflow: auto;
+	width: 100%;
+	padding-top: .4rem; // modest top spacing
+	padding-left: .15rem; // lower side padding to align content
+	padding-right: .15rem;
+	padding-bottom: .25rem;
+	box-sizing: border-box;
+}
+
+.card-content-scroll::-webkit-scrollbar {
+	width: 8px;
+}
+
+.card-content-scroll::-webkit-scrollbar-track {
+	background: var(--bg-secondary);
+	border-radius: 8px;
+}
+
+.card-content-scroll::-webkit-scrollbar-thumb {
+	background: var(--accent-primary);
+	border-radius: 8px;
+}
+
+.card-content-scroll::-webkit-scrollbar-thumb:hover {
+	background: var(--primary-purple);
+}
+
+.footer-note {
+	margin-top: 1.1rem;
+	opacity: .75;
+	font-size: 0.85rem;
+	color: var(--text-primary);
+}
+
+.experience-card,
+.project-highlights-card {
+	font-size: .82rem;
+	line-height: 1.35;
+}
+
+.experience-card p,
+.project-highlights-card p,
+.experience-card li,
+.project-highlights-card li {
+	font-size: clamp(0.9375rem, 0.9375rem + (1.125 - 0.9375) * (100vw - 320px) / (1400 - 320), 1.125rem);
+	line-height: 1.35;
+}
+
+.project-highlights-card app-project-card p {
+	line-height: 1.35 !important;
+}
+
+// Project highlights inner grid for small cards
+// Grid of project highlight cards (material cards inside wrapper)
+.project-cards-grid {
+	display: grid;
+	width: 100%;
+	gap: clamp(0.85rem, 1.2vw, 1rem);
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	align-items: stretch;
+}
+
+.project-cards-grid app-project-card mat-card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.project-cards-grid app-project-card p {
+	line-height: 1.35;
+}
+
+@media (min-width: 1200px) {
+	.timeline-cards-grid {
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	}
+}
+
+// Larger screens: allow more spacious small cards
+@media (min-width: 1400px) {
+	.project-cards-grid {
+		gap: clamp(1rem, 1.2vw, 1.3rem);
+	}
+}
+
+// Mobile fine-tuning
+@include glassmorphism.mobile {
+	.projects-wide {
+		max-width: 100%;
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+	}
+
+	.projects-wrapper {
+		grid-template-columns: 1fr;
+		gap: 1.15rem;
+	}
+
+	.experience-card,
+	.project-highlights-card {
+		min-height: 460px;
+		padding: .85rem .7rem .85rem;
+	}
+
+	.glass-card {
+		padding: 0.85rem 0.7rem;
+		border-radius: 1rem;
+	}
+
+	.project-cards-grid {
+		grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	}
+
+	.timeline-cards-grid {
+		grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	}
+
+	.footer-note {
+		font-size: 0.8rem;
+	}
+}
+
+// Reduced motion: remove transitions & animations for accessibility
+@media (prefers-reduced-motion: reduce) {
+
+	.timeline-item-card,
+	.timeline-item-card:hover,
+	.experience-card,
+	.project-highlights-card,
+	.project-cards-grid app-project-card mat-card.project-glass,
+	.project-cards-grid app-project-card mat-card.project-glass:hover {
+		transition: none !important;
+		animation: none !important;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important; // consistent lower motion shadow
+		transform: none !important;
+	}
+}

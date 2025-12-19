@@ -1,0 +1,389 @@
+@use '@angular/material' as mat;
+@use 'app/shared/styles/glassmorphism' as glass;
+@use 'app/shared/styles/surface' as surface;
+@use 'app/shared/styles/_theme' as *;
+@import '../node_modules/bootstrap-icons/font/bootstrap-icons.css';
+
+html {
+  @include mat.theme((color: (primary: mat.$cyan-palette, tertiary: mat.$rose-palette, theme-type: light), typography: (brand-family: 'Varela Round, sans-serif', plain-family: 'Roboto, sans-serif'), density: 0));
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+body {
+  // box-sizing: border-box;
+  overflow-x: hidden;
+  padding-top: 20px;
+  color: var(--text-primary);
+  background: var(--app-background);
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-family-body);
+}
+
+/* Texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: var(--app-texture);
+  z-index: 0;
+}
+
+body>* {
+  position: relative;
+  z-index: 1;
+}
+
+.body-wrapper {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+	
+	@include glass.mobile {
+		padding: 1.5rem 1rem;
+	}
+}
+
+/* Avatar styling */
+.avatar {
+    width: 40px;
+    padding: 5px 5px 0px 5px;
+    border-radius: 30%;
+    color: var(--on-accent);
+    box-shadow: 0 4px 16px -4px rgba(var(--accent-primary-rgb), 0.6);
+}
+
+/* Card surfaces */
+.glass-card,
+.glass-card-small,
+.glass-card-hero,
+.glass-card-form,
+.glass-card-vibrant,
+.glass-card-dark {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+}
+
+/* Badges & pills */
+.badge-pill,
+.role-badge,
+.status-badge,
+.page-badge,
+.email-pill,
+.social-link,
+.quick-link {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.badge-pill,
+.cta-primary,
+.post-tag,
+.btn-primary,
+.btn-primary:active,
+.btn-primary:focus {
+  background: var(--accent-gradient);
+  color: #fff;
+  border: 1px solid var(--glass-border);
+}
+
+pre,
+code,
+table th,
+table td {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-header);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+/* Focus styles */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-shadow);
+  border-radius: 6px;
+}
+
+button[mat-icon-button]:focus-visible {
+  border-radius: 50%;
+}
+
+/* Dialog centering */
+.cdk-overlay-container {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+}
+
+.cdk-overlay-container .cdk-overlay-pane.search-dialog {
+  position: fixed;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0 auto;
+  width: 600px;
+  max-width: 600px;
+  pointer-events: auto;
+}
+
+@media (max-width:768px) {
+  .cdk-overlay-container .cdk-overlay-pane.search-dialog {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw;
+    max-width: 90vw;
+  }
+}
+
+/* Simple motion fallback - default visible to avoid hydration flash */
+.animate-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .45s ease-out, transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .45s ease-out, transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+.animate-in.animate-in-active,
+.fade-in-up.animate-in-active,
+.fade-in-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Links */
+a,
+a:visited {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--link-hover-color);
+}
+
+/* Menus */
+.glass-menu,
+.desktop-menu {
+  background: var(--menu-bg);
+}
+
+.desktop-menu a[mat-button] {
+  color: var(--menu-item-color);
+}
+
+.desktop-menu a[mat-button]:hover {
+  background: var(--menu-item-hover-bg);
+}
+
+.desktop-menu a[mat-button].active,
+.desktop-menu a[mat-button][aria-current="page"] {
+  background: var(--menu-item-active-bg);
+  color: var(--menu-item-active-color);
+}
+
+/* Global interactive element theming */
+a,
+a:visited {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--link-hover-color);
+}
+
+button,
+[role="button"],
+.mat-button-base {
+  color: var(--button-color);
+}
+
+/* Elevate text/readability inside glass menus */
+.glass-menu,
+.desktop-menu {
+  background: var(--menu-bg) !important;
+}
+
+.desktop-menu a[mat-button] {
+  color: var(--menu-item-color) !important;
+
+  &:hover {
+    background: var(--menu-item-hover-bg) !important;
+    color: var(--menu-item-color) !important;
+  }
+
+  &.active,
+  &[aria-current="page"] {
+    background: var(--menu-item-active-bg) !important;
+    color: var(--menu-item-active-color) !important;
+  }
+}
+
+/* Unified pane override mirroring above (covers direct panelClass application) */
+/* CRITICAL: Force centering with highest specificity */
+.cdk-overlay-container {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+}
+
+/* Desktop: Centered with 600px width */
+.cdk-overlay-container .cdk-overlay-pane.search-dialog,
+::ng-deep .cdk-overlay-pane.search-dialog,
+.cdk-global-overlay-wrapper .cdk-overlay-pane.search-dialog {
+  position: fixed !important;
+  top: 10vh !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+  -webkit-transform: translateX(-50%) !important;
+  margin: 0 auto !important;
+  width: 600px !important;
+  max-width: 600px !important;
+  min-width: 600px !important;
+  display: block !important;
+  pointer-events: auto !important;
+}
+
+/* Ensure dialog surface does not enforce Angular Material's default min-width (280px) */
+.cdk-overlay-pane.search-dialog .mat-mdc-dialog-surface {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Tablet: Slightly smaller */
+@media (max-width: 1024px) {
+
+  .cdk-overlay-container .cdk-overlay-pane.search-dialog,
+  ::ng-deep .cdk-overlay-pane.search-dialog,
+  .cdk-global-overlay-wrapper .cdk-overlay-pane.search-dialog {
+    width: 90vw !important;
+    max-width: 600px !important;
+    min-width: unset !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    -webkit-transform: translateX(-50%) !important;
+  }
+
+  .cdk-overlay-pane.search-dialog .mat-mdc-dialog-surface {
+    min-width: 0 !important;
+  }
+}
+
+/* Mobile: centered with side margins */
+@media (max-width: 768px) {
+  .cdk-global-overlay-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .cdk-overlay-container .cdk-overlay-pane.search-dialog,
+  ::ng-deep .cdk-overlay-pane.search-dialog,
+  .cdk-global-overlay-wrapper .cdk-overlay-pane.search-dialog {
+    position: fixed !important;
+    top: 12vh !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    -webkit-transform: translateX(-50%) !important;
+    width: calc(100% - 32px) !important;
+    /* 16px each side */
+    max-width: calc(100% - 32px) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    pointer-events: auto !important;
+  }
+
+  .cdk-overlay-pane.search-dialog.mat-mdc-dialog-panel {
+    max-width: none !important;
+    width: calc(100% - 32px) !important;
+  }
+
+  .cdk-overlay-pane.search-dialog .mat-mdc-dialog-surface {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .cdk-overlay-pane.search-dialog .mat-mdc-dialog-container,
+  .cdk-overlay-pane.search-dialog .mdc-dialog__container,
+  .cdk-overlay-pane.search-dialog .spotlight-container,
+  .cdk-overlay-pane.search-dialog .search-header,
+  .cdk-overlay-pane.search-dialog .navigation-section,
+  .cdk-overlay-pane.search-dialog .search-results,
+  .cdk-overlay-pane.search-dialog .footer-actions {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Small Mobile: tighter side margins */
+@media (max-width: 480px) {
+
+  .cdk-overlay-container .cdk-overlay-pane.search-dialog,
+  ::ng-deep .cdk-overlay-pane.search-dialog,
+  .cdk-global-overlay-wrapper .cdk-overlay-pane.search-dialog {
+    position: fixed !important;
+    top: 10vh !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    -webkit-transform: translateX(-50%) !important;
+    width: calc(100% - 24px) !important;
+    /* 12px each side */
+    max-width: calc(100% - 24px) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    pointer-events: auto !important;
+  }
+
+  .cdk-overlay-pane.search-dialog.mat-mdc-dialog-panel {
+    max-width: none !important;
+    width: calc(100% - 24px) !important;
+  }
+
+  .cdk-overlay-pane.search-dialog .mat-mdc-dialog-surface {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+}

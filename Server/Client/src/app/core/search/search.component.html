@@ -1,0 +1,84 @@
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+<div class="spotlight-container" (keydown)="onKeydown($event)" tabindex="-1">
+    <!-- Search Header with ESC -->
+    <div class="search-header">
+        <div class="search-input-wrapper">
+            <mat-icon class="search-icon">search</mat-icon>
+            <input #searchInput type="text" class="search-field" placeholder="Search pages, content..."
+                [(ngModel)]="searchQuery" (input)="onSearch($event)" autocomplete="off" spellcheck="false">
+        </div>
+        <button class="esc-button" (click)="closeDialog()">
+            <span>ESC</span>
+        </button>
+    </div>
+
+    <!-- Search Results (when searching) -->
+    <div class="search-results" *ngIf="searchQuery && searchResults.length > 0">
+        <div class="section-title">Search Results</div>
+        <div class="nav-item" *ngFor="let result of searchResults; let i = index" [class.selected]="isSelected(i)"
+            [class.content-result]="result.type === 'content'" (mousedown)="selectedIndex = i; navigateToResult(result)"
+            (keydown.enter)="navigateToResult(result)" tabindex="0">
+            <div class="nav-icon">
+                <mat-icon>{{ result.icon }}</mat-icon>
+            </div>
+            <div class="nav-content">
+                <div class="nav-title-row">
+                    <span class="nav-title">{{ result.title }}</span>
+                    <span class="page-badge" *ngIf="result.type === 'content' && result.pageName">{{ result.pageName
+                        }}</span>
+                </div>
+                <div class="nav-subtitle">{{ result.description }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Results Message -->
+    <div class="no-results" *ngIf="searchQuery && searchResults.length === 0">
+        <mat-icon>search_off</mat-icon>
+        <div class="no-results-text">No results found for "{{ searchQuery }}"</div>
+        <div class="no-results-hint">Try searching for pages like "home", "blog", "projects"</div>
+    </div>
+
+    <!-- Navigation Section (when not searching) -->
+    <div class="navigation-section" *ngIf="!searchQuery">
+        <div class="section-title">Navigation</div>
+
+        <div class="nav-item" *ngFor="let item of navigationItems; let i = index"
+            [class.current]="isCurrentRoute(item.route)" [class.selected]="isSelected(i)"
+            (mousedown)="selectedIndex = i; navigateTo(item)" tabindex="0">
+            <div class="nav-icon">
+                <mat-icon>{{ item.icon }}</mat-icon>
+            </div>
+            <div class="nav-content">
+                <div class="nav-title">{{ item.title }}</div>
+                <div class="nav-subtitle">{{ item.description }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="footer-actions">
+        <!-- Left side - Social Links -->
+        <div class="social-links">
+            <button class="social-btn" (click)="openSocialLink('github')" title="GitHub">
+                <i class="bi bi-github"></i>
+            </button>
+            <button class="social-btn" (click)="openSocialLink('linkedin')" title="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+            </button>
+        </div>
+
+        <!-- Right side - Keyboard Actions -->
+        <div class="keyboard-actions">
+            <div class="action-group">
+                <mat-icon>keyboard_arrow_up</mat-icon>
+                <mat-icon>keyboard_arrow_down</mat-icon>
+                <span>navigate</span>
+            </div>
+            <div class="action-group">
+                <mat-icon>keyboard_return</mat-icon>
+                <span>select</span>
+            </div>
+        </div>
+    </div>
+</div>

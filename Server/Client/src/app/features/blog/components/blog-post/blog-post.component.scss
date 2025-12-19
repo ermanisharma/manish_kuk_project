@@ -1,0 +1,386 @@
+@use '../../../../shared/styles/glassmorphism' as glass;
+
+.blog-post {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 2.25rem;
+  line-height: 1.7;
+
+  .post-header {
+    margin-bottom: 3rem;
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      color: #6b7280;
+
+      span {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .post-title {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+      color: var(--text-primary);
+
+      @media (max-width: 768px) {
+        font-size: 2rem;
+      }
+    }
+
+    .post-image {
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+
+      img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+
+        @media (max-width: 768px) {
+          height: 250px;
+        }
+      }
+    }
+
+  .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      .post-tag {
+        padding: 0.375rem 0.85rem;
+        border-radius: 18px;
+        font-size: 0.75rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: .25px;
+        transition: all 0.25s ease;
+        background: linear-gradient(135deg,#5de0e6,#005aad);
+        box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+        &:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+      }
+    }
+  }
+
+  .post-content {
+    font-size: 1.08rem;
+    color: var(--text-secondary);
+
+    // Markdown content styles
+    :global(h1),
+    :global(h2),
+    :global(h3),
+    :global(h4),
+    :global(h5),
+    :global(h6) {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 2rem 0 1rem 0;
+      line-height: 1.25;
+    }
+
+  :global(h1) { font-size: 2.15rem; }
+  :global(h2) { font-size: 1.85rem; }
+  :global(h3) { font-size: 1.55rem; }
+  :global(h4) { font-size: 1.3rem; }
+
+    :global(p) { margin-bottom: 1.5rem; }
+
+    :global(a) {
+      color: var(--accent-blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(147,197,253,0.4);
+      transition: color .25s ease, border-color .25s ease;
+      &:hover { color: #bfdbfe; border-color: #bfdbfe; }
+      @at-root :host-context(body.light-mode) #{&} { color:var(--accent-blue); border-color: rgba(37,99,235,.4); &:hover{ color:var(--accent-blue); border-color:var(--accent-blue); }}
+    }
+
+    :global(ul),
+    :global(ol) {
+      margin: 1.5rem 0;
+      padding-left: 2rem;
+
+      :global(li) {
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    :global(blockquote) {
+      border-left: 4px solid #5de0e6;
+      background: var(--bg-elevated);
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      color: var(--text-secondary);
+      @at-root :host-context(body.light-mode) #{&} { background: var(--bg-card); color: var(--text-secondary); }
+    }
+
+    :global(pre) {
+      background: linear-gradient(135deg,#1e293b,#0f172a);
+      color: #f1f5f9;
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+      overflow-x: auto;
+      margin: 2rem 0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      box-shadow: 0 6px 20px -4px rgba(0,0,0,0.35);
+
+      :global(code) {
+        background: none;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+      }
+    }
+
+    :global(code) {
+      background: var(--bg-elevated);
+      color: #f472b6;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-family: 'Monaco','Consolas',monospace;
+      @at-root :host-context(body.light-mode) #{&} { background: var(--bg-secondary); color:#e11d48; }
+    }
+
+    :global(img) {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 2rem 0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    :global(table) {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+
+      :global(th),
+      :global(td) {
+        padding: 0.75rem;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      :global(th) { background: rgba(255,255,255,0.12); font-weight:600; color:#fff; @at-root :host-context(body.light-mode) #{&} { background:#f9fafb; color:#374151; } }
+    }
+  }
+
+  .post-footer {
+    margin: 4rem 0 2rem 0;
+    padding: 2rem 0;
+    border-top: 1px solid #e5e7eb;
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+
+      .author-avatar {
+        margin-right: 1rem;
+
+        img {
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+      }
+
+      .author-details {
+        h4 {
+          margin: 0 0 0.25rem 0;
+          font-size: 1.125rem;
+          font-weight: 600;
+          color: #111827;
+        }
+
+        p {
+          margin: 0;
+          color: #6b7280;
+          font-size: 0.875rem;
+        }
+      }
+    }
+
+    .share-buttons {
+      h4 {
+        margin-bottom: 1rem;
+        color: #374151;
+        font-size: 1rem;
+      }
+
+      .share-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+
+        .share-btn {
+          padding: 0.5rem 1rem;
+          border: none;
+          border-radius: 6px;
+          text-decoration: none;
+          font-size: 0.875rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &.twitter {
+            background: #1da1f2;
+            color: white;
+
+            &:hover {
+              background: #1a91da;
+            }
+          }
+
+          &.linkedin {
+            background: #0077b5;
+            color: white;
+
+            &:hover {
+              background: #006aa3;
+            }
+          }
+
+          &.facebook {
+            background: #1877f2;
+            color: white;
+
+            &:hover {
+              background: #166fe5;
+            }
+          }
+
+          &.copy {
+            background: #6b7280;
+            color: white;
+
+            &:hover {
+              background: #4b5563;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .post-navigation {
+    text-align: center;
+    margin-top: 2rem;
+
+      .back-to-blog {
+      display: inline-block;
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border: 2px solid var(--accent-blue);
+      border-radius: 8px;
+      transition: all 0.2s ease;
+
+      &:hover { background: var(--accent-blue); color: #fff; }
+    }
+  }
+}
+
+.loading-state,
+.error-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+
+  h2 {
+    margin-bottom: 1rem;
+    color: #374151;
+  }
+
+  p {
+    color: #6b7280;
+    margin-bottom: 2rem;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e5e7eb;
+    border-top: 4px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: #3b82f6;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      background: #2563eb;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Animation classes for scroll reveal
+:global(.fade-in-up) {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+@media (max-width: 768px) {
+  .blog-post {
+    padding: 1rem;
+
+    .post-header {
+      .post-meta {
+        font-size: 0.8125rem;
+        gap: 0.75rem;
+      }
+
+      .post-title {
+        font-size: 1.875rem;
+      }
+    }
+
+    .post-content {
+      font-size: 1rem;
+
+      :global(h1) { font-size: 1.85rem; }
+      :global(h2) { font-size: 1.6rem; }
+      :global(h3) { font-size: 1.3rem; }
+    }
+
+    .post-footer {
+      .share-buttons .share-links {
+        .share-btn {
+          padding: 0.375rem 0.75rem;
+          font-size: 0.8125rem;
+        }
+      }
+    }
+  }
+}

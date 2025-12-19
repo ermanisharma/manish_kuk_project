@@ -1,0 +1,453 @@
+/**
+ * ABOUT PAGE STYLES
+ * 
+ * Comprehensive responsive design with enhanced glassmorphism
+ * for professional profile presentation.
+ */
+
+@use '../../shared/styles/glassmorphism' as glass;
+
+/* Apply unified glass surface to major sections */
+.profile-hero {
+	@extend .glass-card;
+	text-align: center;
+	padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+	position: relative;
+	overflow: hidden;
+
+	.profile-content {
+		position: relative;
+		z-index: 1;
+	}
+
+	h1 {
+		@include glass.responsive-font(2.5rem, 4rem);
+		font-weight: 700;
+		margin-bottom: 0.75rem;
+		background: var(--accent-gradient);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+
+	h2 {
+		@include glass.responsive-font(1.25rem, 1.875rem);
+		font-weight: 500;
+		color: var(--text-primary);
+		margin-bottom: 1rem;
+	}
+
+	.location {
+		@include glass.responsive-font(1.125rem, 1.5rem);
+		color: var(--text-primary);
+		margin-top: 1rem;
+	}
+
+	.profile-extra {
+		margin-top: 1.75rem;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 1.5rem;
+		/* spacing between groups */
+		flex-wrap: wrap;
+		/* allow wrapping on very small screens */
+		max-width: 1000px;
+		margin-left: auto;
+		margin-right: auto;
+		padding: 0 .75rem;
+
+		&.centered {
+			text-align: center;
+		}
+
+		.info-row {
+			display: inline-flex;
+			align-items: center;
+			gap: .5rem;
+			font-size: clamp(.85rem, 1.4vw, .95rem);
+			white-space: nowrap;
+
+			.label {
+				font-weight: 600;
+				letter-spacing: .5px;
+				text-transform: uppercase;
+				font-size: 0.65rem;
+				background: var(--accent-primary);
+				color: #fff;
+				padding: 0.28rem 0.6rem;
+				border-radius: 9px;
+				box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+			}
+
+			.value {
+				color: var(--text-primary);
+				font-weight: 500;
+				letter-spacing: .35px;
+			}
+		}
+	}
+}
+
+// ============================================
+// SUMMARY CARD
+// ============================================
+
+
+.summary-card {
+	@extend .glass-card;
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+
+	h3 {
+		@include glass.responsive-font(1.75rem, 2.5rem);
+		margin-bottom: 1.25rem;
+	}
+
+	p {
+		@include glass.responsive-font(1.0625rem, 1.375rem);
+		line-height: 1.7;
+		color: var(--text-primary);
+	}
+}
+
+// ============================================
+// SKILLS SECTION
+// ============================================
+
+
+.skills-section {
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+
+	h3 {
+		@include glass.responsive-font(1.75rem, 2.5rem);
+		margin-bottom: 1.5rem;
+	}
+
+	.skills-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: clamp(1rem, 2.5vw, 1.5rem);
+		margin-top: 1.5rem;
+
+		@include glass.mobile {
+			grid-template-columns: 1fr;
+		}
+
+		.skill-category {
+			@extend .glass-card-small;
+
+			h4 {
+				@include glass.responsive-font(1.25rem, 1.625rem);
+				margin-bottom: 1rem;
+				color: var(--text-primary);
+			}
+
+			ul {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+
+				li {
+					@include glass.responsive-font(0.9375rem, 1.125rem);
+					padding: 0.5rem 0;
+					color: var(--text-primary);
+					position: relative;
+					padding-left: 1.5rem;
+
+					&::before {
+						content: '✓';
+						position: absolute;
+						left: 0;
+						color: var(--accent-primary);
+						font-weight: bold;
+					}
+				}
+			}
+		}
+	}
+}
+
+// ============================================
+// CERTIFICATIONS SECTION
+// ============================================
+
+
+.certifications-section {
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+
+	h3 {
+		@include glass.responsive-font(1.75rem, 2.5rem);
+		margin-bottom: 1.5rem;
+	}
+
+	.cert-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: clamp(0.875rem, 2vw, 1.25rem);
+
+		@include glass.mobile {
+			grid-template-columns: 1fr;
+		}
+
+		.cert-item {
+			@extend .glass-card-small;
+			text-align: center;
+			padding: clamp(1.25rem, 3vw, 1.75rem);
+			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+			.cert-icon {
+				display: block;
+				font-size: clamp(2rem, 4vw, 2.5rem);
+				margin-bottom: 0.75rem;
+			}
+
+			p {
+				@include glass.responsive-font(0.9375rem, 1.125rem);
+				color: var(--text-primary);
+				margin: 0;
+			}
+
+			&:hover {
+				transform: translateY(-4px) scale(1.03);
+				background: var(--bg-elevated);
+				border-color: var(--primary-purple);
+			}
+		}
+	}
+}
+
+// ============================================
+// AWARDS SECTION
+// ============================================
+
+
+.awards-section {
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+
+	h3 {
+		@include glass.responsive-font(1.75rem, 2.5rem);
+		margin-bottom: 1.5rem;
+	}
+
+	.awards-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		gap: clamp(1rem, 2.5vw, 1.5rem);
+
+		@include glass.mobile {
+			grid-template-columns: 1fr;
+		}
+
+		.award-item {
+			@extend .glass-card-small;
+			padding: clamp(1.25rem, 3vw, 1.75rem);
+			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+			border-left: 3px solid var(--accent-primary);
+
+			.award-year {
+				display: inline-block;
+				@include glass.responsive-font(0.875rem, 1rem);
+				color: var(--accent-primary);
+				font-weight: 600;
+				margin-bottom: 0.5rem;
+				padding: 0.25rem 0.75rem;
+				background: rgba(var(--accent-primary-rgb), 0.18);
+				border-radius: 12px;
+			}
+
+			h4 {
+				@include glass.responsive-font(1.125rem, 1.375rem);
+				color: var(--text-primary);
+				margin: 0.75rem 0 0.5rem;
+			}
+
+			p {
+				@include glass.responsive-font(0.9375rem, 1.0625rem);
+				color: var(--text-primary);
+				margin: 0;
+			}
+
+			&:hover {
+				transform: translateX(8px);
+				border-left-color: #005aad;
+			}
+		}
+	}
+}
+
+// ============================================
+// EDUCATION SECTION
+// ============================================
+
+
+.education-section {
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+
+	h3 {
+		@include glass.responsive-font(1.75rem, 2.5rem);
+		margin-bottom: 1.5rem;
+	}
+
+	.education-timeline {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(1rem, 2.5vw, 1.5rem);
+
+		.education-item {
+			@extend .glass-card-small;
+			padding: clamp(1.25rem, 3vw, 1.75rem);
+			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+			position: relative;
+
+			&.current {
+				border: 2px solid rgba(var(--accent-primary-rgb), 0.5);
+			}
+
+			.education-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-start;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				margin-bottom: 0.75rem;
+
+				h4 {
+					@include glass.responsive-font(1.125rem, 1.5rem);
+					color: var(--text-primary);
+					margin: 0;
+					flex: 1;
+					min-width: 200px;
+				}
+
+				.edu-years {
+					@include glass.responsive-font(0.9375rem, 1.0625rem);
+					color: var(--text-primary);
+					font-weight: 500;
+				}
+			}
+
+			.institution {
+				@include glass.responsive-font(1rem, 1.1875rem);
+				color: var(--text-primary);
+				margin: 0.5rem 0;
+			}
+
+			.status-badge {
+				display: inline-block;
+				@include glass.responsive-font(0.8125rem, 0.9375rem);
+				padding: 0.45rem 0.95rem;
+				background: var(--accent-primary);
+				color: #ffffff;
+				border-radius: 18px;
+				font-weight: 600;
+				letter-spacing: .5px;
+				margin-top: 0.75rem;
+				box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+
+				&.completed {
+					background: #16a34a;
+					box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.35);
+				}
+			}
+
+			&:hover {
+				transform: scale(1.02);
+			}
+		}
+	}
+}
+
+// ============================================
+// INTERESTS SECTION
+// ============================================
+
+
+.interests-section {
+	margin-bottom: clamp(1.5rem, 3vw, 2rem);
+
+	h3 {
+		@include glass.responsive-font(1.75rem, 2.5rem);
+		margin-bottom: 1.5rem;
+	}
+
+	.interests-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: clamp(0.875rem, 2vw, 1.25rem);
+
+		@include glass.mobile {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.interest-item {
+			@extend .glass-card-small;
+			text-align: center;
+			padding: clamp(1.125rem, 3vw, 1.5rem);
+			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+			.interest-icon {
+				display: block;
+				font-size: clamp(2rem, 4vw, 2.5rem);
+				margin-bottom: 0.75rem;
+			}
+
+			p {
+				@include glass.responsive-font(0.9375rem, 1.0625rem);
+				color: var(--text-primary);
+				margin: 0;
+			}
+
+			&:hover {
+				background: var(--bg-elevated);
+				border-color: var(--primary-purple);
+				transform: translateY(-4px);
+			}
+		}
+	}
+}
+
+/* Light theme specific readability tweaks (class-driven, applied by early boot script) */
+:host-context(body.light-mode) {
+
+	.about-wrapper .skill-category,
+	.about-wrapper .cert-item,
+	.about-wrapper .award-item,
+	.about-wrapper .education-item,
+	.about-wrapper .interest-item,
+	.profile-hero,
+	.summary-card {
+		background: var(--bg-card);
+		border: 1px solid var(--border-medium);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+	}
+
+	.award-year {
+		background: rgba(168, 85, 247, 0.12);
+	}
+
+	.status-badge {
+		background: var(--accent-primary);
+		color: #fff;
+		box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.25);
+	}
+
+	.status-badge.completed {
+		background: #16a34a;
+	}
+}
+
+// ============================================
+// RESPONSIVE ADJUSTMENTS
+// ============================================
+
+@include glass.mobile {
+	.about-wrapper {
+
+		.skills-grid,
+		.cert-grid,
+		.awards-grid {
+			gap: 1rem;
+		}
+	}
+}

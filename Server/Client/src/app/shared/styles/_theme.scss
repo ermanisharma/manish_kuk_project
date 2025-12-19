@@ -1,0 +1,53 @@
+:root {
+  --accent-primary: #5de0e6;
+  --accent-primary-rgb: 93,224,230;
+  --accent-secondary: #8b5cf6;
+  --accent-gradient: linear-gradient(135deg,#5de0e6 0%, #005aad 100%);
+  --accent-blue: #2563eb;
+  --on-accent: #ffffff;
+  --badge-role-gradient: var(--accent-gradient);
+  --badge-fw-gradient: linear-gradient(135deg,#5de0e6,#005aad);
+  --badge-backend-gradient: linear-gradient(135deg,#4f46e5,#7c3aed);
+  --badge-db-gradient: linear-gradient(135deg,#0f766e,#0d9488);
+  --badge-tool-gradient: linear-gradient(135deg,#6d28d9,#9333ea);
+  --badge-cloud-gradient: linear-gradient(135deg,#047857,#10b981);
+  --badge-ui-gradient: linear-gradient(135deg,#f59e0b,#f97316);
+  --badge-data-gradient: linear-gradient(135deg,#dc2626,#ef4444);
+  --badge-lang-gradient: linear-gradient(135deg,#1e3a8a,var(--accent-blue));
+  --primary-purple: #005aad;
+  --heading-light-gradient: linear-gradient(135deg, #111827 0%, #334155 60%, #64748b 100%);
+  --error-color: #ef4444;
+  --error-bg: rgba(239,68,68,0.08);
+  --success-text: #065f46;
+  --success-bg: rgba(209,250,229,0.18);
+  --menu-bg: rgba(255,255,255,0.72);
+  --menu-item-color: #1f2937;
+  --menu-item-hover-bg: rgba(255,255,255,0.85);
+  --menu-item-active-bg: #ffffff;
+  --menu-item-active-color: #111827;
+  --link-color: #1f2937;
+  --link-hover-color: #111827;
+  --button-bg: rgba(255,255,255,0.88);
+  --button-color: #1f2937;
+  --button-hover-bg: #ffffff;
+  --bg-gradient-light: linear-gradient(135deg, #ffffff 0%, #f8fafc 25%, #f1f5f9 50%, #e2e8f0 75%, #f8fafc 100%);
+  --app-background: var(--bg-gradient-light);
+  --app-texture: radial-gradient(circle at 20% 50%, rgba(0,0,0,0.02) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(0,0,0,0.015) 0%, transparent 50%);
+  --glass-bg: rgba(255,255,255,0.75);
+  --glass-border: rgba(255,255,255,0.85);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255,255,255,0.9);
+  --border-subtle: rgba(0,0,0,0.06);
+  --border-medium: rgba(0,0,0,0.12);
+  --text-primary: rgba(0,0,0,0.87);
+  --text-secondary: rgba(0,0,0,0.7);
+  --text-tertiary: rgba(0,0,0,0.5);
+  --text-inverse: rgba(255,255,255,0.95);
+  --focus-ring-shadow: 0 0 0 2px rgba(var(--accent-primary-rgb),0.65), 0 0 0 5px rgba(0,0,0,0.05);
+  color-scheme: light;
+}
+
+html.light-mode, body.light-mode { color-scheme: light; }

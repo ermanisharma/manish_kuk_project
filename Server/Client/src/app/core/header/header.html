@@ -1,0 +1,54 @@
+<mat-toolbar class="header-toolbar">
+  <div class="header-inner">
+    <a routerLink="/" class="logo" aria-label="Home">
+      <img src="/assets/logo-type.svg" alt="CodenzaHub" class="logo-img">
+    </a>
+    <!-- Mobile brand + search pill (shows only <=768px) -->
+    <div class="mobile-brand-search" aria-label="Mobile brand search">
+      <div class="mobile-brand" role="button" tabindex="0">
+        <a routerLink="/" aria-label="Home">
+          <img src="/assets/favicon.svg" alt="CodenzaHub" class="mobile-avatar">
+        </a>
+      </div>
+      <div class="mobile-search" tabindex="1" (click)="openSearch()" (keydown.enter)="openSearch()" (keydown.space)="openSearch()">
+        <div class="brand-text">CodenzaHub</div>
+        <button mat-icon-button class="brand-search-btn" aria-label="Open global search"
+          (click)="openSearch(); $event.stopPropagation()">
+          <mat-icon class="ai-search-icon">auto_awesome</mat-icon>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu">
+      <button mat-icon-button [matMenuTriggerFor]="mobileMenu"
+        aria-label="Open navigation menu"><mat-icon>menu</mat-icon></button>
+      <mat-menu #mobileMenu="matMenu">
+        <a mat-menu-item routerLink="/" routerLinkActive="active"
+          [routerLinkActiveOptions]="{exact: true}"><mat-icon>home</mat-icon><span>Home</span></a>
+        <a mat-menu-item routerLink="/about" routerLinkActive="active"><mat-icon>person</mat-icon><span>About</span></a>
+        <a mat-menu-item routerLink="/projects" routerLinkActive="active"><mat-icon>work</mat-icon><span>Work</span></a>
+        <a mat-menu-item routerLink="/blog" routerLinkActive="active"><mat-icon>article</mat-icon><span>Blog</span></a>
+        <a mat-menu-item routerLink="/resume"
+          routerLinkActive="active"><mat-icon>description</mat-icon><span>Resume</span></a>
+        <a mat-menu-item routerLink="/guestbook"
+          routerLinkActive="active"><mat-icon>comment</mat-icon><span>Guestbook</span></a>
+        <a mat-menu-item routerLink="/contact"
+          routerLinkActive="active"><mat-icon>mail</mat-icon><span>Contact</span></a>
+      </mat-menu>
+    </div>
+    <nav class="desktop-menu" aria-label="Primary">
+      <a mat-button routerLink="/" routerLinkActive="active"
+        [routerLinkActiveOptions]="{exact: true}"><mat-icon>home</mat-icon>Home</a>
+      <a mat-button routerLink="/about" routerLinkActive="active"><mat-icon>person</mat-icon>About</a>
+      <a mat-button routerLink="/projects" routerLinkActive="active"><mat-icon>work</mat-icon>Work</a>
+      <a mat-button routerLink="/blog" routerLinkActive="active"><mat-icon>article</mat-icon>Blog</a>
+      <a mat-button routerLink="/resume" routerLinkActive="active"><mat-icon>description</mat-icon>Resume</a>
+      <a mat-button routerLink="/guestbook" routerLinkActive="active"><mat-icon>comment</mat-icon>Guestbook</a>
+      <a mat-button routerLink="/contact" routerLinkActive="active"><mat-icon>mail</mat-icon>Contact</a>
+    </nav>
+    <div class="search-button-wrap">
+      <button mat-icon-button (click)="openSearch()" aria-label="AI Search button">
+        <mat-icon class="ai-search-icon">auto_awesome</mat-icon>
+      </button>
+    </div>
+  </div>
+</mat-toolbar>
